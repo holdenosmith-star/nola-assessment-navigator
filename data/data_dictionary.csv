@@ -1,0 +1,116 @@
+field,meaning,confidence,fill_pct,distinct_values,top_values
+Tax Year,"Tax year of the roll. Orleans tax year 2026 = rolls opened summer 2025, bills mailed ~Jan 2026.",Confirmed,100.0,1,"2026 (163,135)"
+Municipal District,Orleans assessment district 1–7 (the pre-2011 seven assessor districts). District 5 = West Bank/Algiers. First digit of the tax bill number.,Confirmed,100.0,7,"3 (75,706); 5 (21,231); 6 (17,806)"
+FIPS Code,LTC code for the district file: 22171–22177 = district 1–7 (22 = Louisiana).,Inferred,100.0,7,"22173 (75,706); 22175 (21,231); 22176 (17,806)"
+Tax Bill #,Assessor/Treasury tax bill number; unique per record. Same as Parcel ID here. Some contain letters (e.g. 39W…).,Confirmed,100.0,163135,101100224 (1); 101100227 (1); 101100301 (1)
+Parcel ID(s),Parcel identifier; identical to Tax Bill # for every record.,Confirmed,100.0,163135,101100224 (1); 101100227 (1); 101100301 (1)
+Property Address(es),"Situs address(es) in roll format: no N/S/E/W on most streets, suffix codes (AV, BL, HW, PW…), unit numbers appended. Multiple addresses separated by ' | '.",Confirmed,100.0,162007,210 BARONNE ST (6); 5500 CHEF MENTEUR HW (6); 14601 OLD GENTILLY HW (5)
+Owner(s),Owner of record name(s).,Confirmed,100.0,124489,"THE CITY OF NEW ORLEANS (1,130); HOUSING AUTHORITY OF NEW ORLEANS (1,039); NEW ORLEANS REDEVELOPMENT AUTHORITY (792)"
+Primary Owner(s),Primary owner name; almost always same as Owner(s).,Confirmed,100.0,124426,"THE CITY OF NEW ORLEANS (1,130); HOUSING AUTHORITY OF NEW ORLEANS (1,039); NEW ORLEANS REDEVELOPMENT AUTHORITY (792)"
+Assessment Status(es),"AC = active/taxable; EX = fully exempt record (government, religious, nonprofit, etc.).",Inferred,100.0,2,"AC (153,026); EX (10,109)"
+Ward(s),"Assessor ward code (01–08, 11–16, 7W/8W/9W). Does NOT follow the City's 17 ward numbers (e.g., Algiers is coded 13; City calls it Ward 15).",Inferred,100.0,17,"9W (49,518); 13 (21,231); 7W (16,073)"
+Subdivision(s),"Assessor neighborhood/appraisal area name (e.g., 'AUDUBON COM 61'); appears to be the mass-appraisal neighborhood.",Inferred,100.0,612,"I-510 WEST (2,976); LOWER 9TH WARD 2 (2,455); INNER CITY 7TH WARD (2,006)"
+Block(s),Always NA.,Confirmed,100.0,1,"NA (163,135)"
+Lot(s),Always NA.,Confirmed,100.0,1,"NA (163,135)"
+Occupancy Type(s),"RESIDENTIAL, VACANT LAND, COMMERCIAL, EXEMPT (pipe-joined for multi-parcel records).",Confirmed,100.0,12,"RESIDENTIAL (120,631); VACANT LAND (31,608); COMMERCIAL (6,954)"
+Vacant Lot Indicator(s),Y if vacant land.,Confirmed,100.0,4,"N (131,178); Y (31,608); Y | N (180)"
+Transfer Date(s),"Date of last recorded transfer. 12/31/1994 (8,112 rows) looks like a placeholder; 3 dates are after 2026 (data errors).",Confirmed,100.0,14663,"12/31/1994 (8,112); 10/14/2024 (947); 10/24/2022 (590)"
+Purchase Price(s),"Price on last transfer. 0, $10, $100 are nominal/non-sale transfers.",Confirmed,100.0,14417,"0 (50,933); 10 (2,591); 100 (2,068)"
+Verified Sale Indicator(s),"Whether the sale was verified arm's-length. 'N' on every row, so not usable.",Confirmed,100.0,1,"N (163,135)"
+Conveyance Book(s),Empty.,Confirmed,0.0,0,
+Conveyance Folio(s),Empty.,Confirmed,0.0,0,
+Instrument Number(s),Empty.,Confirmed,0.0,0,
+Instrument Type(s),"Type of last transfer document: SALE, QUIT (quitclaim), SUCC (succession/inheritance), SALW (likely sale with warranty), TAXS (tax sale), etc. 435 distinct codes.",Inferred,100.0,435,"SALE (77,355); QUIT (8,982); NA (8,244)"
+Lender ID(s),Empty.,Confirmed,0.0,0,
+Tax Sale Indicator(s),Empty.,Confirmed,0.0,0,
+Tax Sale Date(s),Empty.,Confirmed,0.0,0,
+Assessment Date(s),01/01/2023 on every row = valuation date of the 2023 quadrennial reappraisal used for tax years 2024–2027.,Confirmed,100.0,1,"01/01/2023 (163,135)"
+Subdivision Phase(s),Always NA.,Confirmed,100.0,1,"NA (163,135)"
+Legal Description(s),"Legal description (square, lot, bounding streets, dimensions).",Confirmed,100.0,161015,"SQ 274  JULIA ST, S RAMPART ST AND OKEEF (270); SQ 227  CARONDELET ST AND COMMON ST LOTS (110); SQUARE 14X CANAL ST TO POYDRAS ST WORLD  (92)"
+Building Use(s),"R = residential, C = commercial (pipe-joined for multi-parcel).",Inferred,100.0,4,"R (148,728); C (14,306); C | R (52)"
+Structure Number(s),Empty.,Confirmed,0.0,0,
+Auxiliary Square Feet,Always 0 — not populated.,Confirmed,100.0,1,"0 (163,135)"
+Garage Square Feet,Always 0 — not populated.,Confirmed,100.0,1,"0 (163,135)"
+Living Square Feet,"Mislabeled: equals Assessment Record Count on 99.999% of rows (1–7), not square footage.",Confirmed,100.0,15,"1 (162,311); 2 (668); 3 (85)"
+Nonliving Square Feet,Always 0.,Confirmed,100.0,1,"0 (163,135)"
+Total Structure Square Feet,Always 0.,Confirmed,100.0,1,"0 (163,135)"
+Bathroom Count,Always 0.,Confirmed,100.0,1,"0 (163,135)"
+Bedroom Count,Always 0.,Confirmed,100.0,1,"0 (163,135)"
+Year(s) Built,"Year built. 1994 on 42,390 rows (mostly vacant land) is a placeholder; round decades (1920, 1940…) look like estimates.",Inferred,100.0,302,"1994 (42,390); 1960 (11,796); 1940 (11,231)"
+Year(s) Renovated,Empty.,Confirmed,0.0,0,
+Life Expectancy Value(s),Empty.,Confirmed,0.0,0,
+Condition(s),'NOT AVAILABLE' everywhere.,Confirmed,100.0,1,"NOT AVAILABLE (163,135)"
+Construction Quality(s),'NOT AVAILABLE' everywhere.,Confirmed,100.0,1,"NOT AVAILABLE (163,135)"
+Wall Code(s),Empty.,Confirmed,0.0,0,
+Roof Code(s),Empty.,Confirmed,0.0,0,
+Land Market Value,"Assessor's fair market value of the land (Jan. 1, 2023 valuation).",Confirmed,100.0,6615,"0 (2,428); 12000 (1,239); 18000 (1,224)"
+Improvement Market Value,Fair market value of buildings/improvements.,Confirmed,100.0,12124,"0 (31,608); 62800 (119); 20500 (118)"
+Other Market Value,Always 0.,Confirmed,100.0,1,"0 (163,135)"
+Total Market Value,Land + improvement market value.,Confirmed,100.0,14655,0 (930); 1000 (925); 600 (589)
+Land Assessed Value,Assessed value of land (10% of land market value).,Confirmed,100.0,6574,"0 (2,434); 1800 (1,296); 1200 (1,214)"
+Improvement Assessed Value,"Assessed value of improvements (10% residential, 15% commercial; frozen records differ).",Confirmed,100.0,12622,"0 (31,615); 6280 (122); 15000 (112)"
+Other Assessed Value,Always 0.,Confirmed,100.0,1,"0 (163,135)"
+Total Assessed Value,Land + improvement assessed value.,Confirmed,100.0,15074,0 (931); 100 (925); 60 (589)
+Homestead Exemption,Yes/No: homestead exemption on record.,Confirmed,100.0,2,"No (98,262); Yes (64,873)"
+Homestead Exemption Amount,"Homestead exemption in assessed dollars: $7,500 full; smaller = pro-rata ownership or assessed value below $7,500.",Confirmed,100.0,623,"0 (98,262); 7500 (59,433); 3750 (1,346)"
+Other Exemption Amount,"Assessed value exempted for EX-status records (government, religious, nonprofit, industrial). Equals total assessed value for EX records.",Inferred,100.0,4087,"0 (153,434); 760 (69); 150 (59)"
+Veteran Exemption Amount,"Disabled-veteran exemption in assessed dollars ($2,500 / $4,500 / up to full value).",Confirmed,100.0,846,"0 (161,656); 4500 (293); 2500 (156)"
+First Responder Exemption Amount,"First responder exemption in assessed dollars; $2,500 on 379 records, smaller on 24 (likely partial ownership).",Confirmed,100.0,8,"0 (162,732); 2500 (379); 1250 (19)"
+Taxable Assessed Value,Total assessed − homestead − veteran − first responder − other exemptions (exact on 100% of rows).,Confirmed,100.0,13648,"0 (14,841); 100 (906); 60 (589)"
+Non-taxable Assessed Value,Always 0.,Confirmed,100.0,1,"0 (163,135)"
+Freeze Code(s),Special Assessment Level (freeze) flag: 0 none; 1–4 frozen. 99.9% of frozen records have homestead. Meaning of 1 vs 2 vs 3 vs 4 (age / disability / veteran / other?) not documented.,Unknown,100.0,8,"0 (144,558); 1 (17,380); 2 (638)"
+Usufruct Indicator(s),'N' everywhere (usufruct = surviving spouse's right to use property).,Confirmed,100.0,1,"N (163,135)"
+Other Exemption Indicator(s),"1 if EX status, else 0.",Confirmed,100.0,2,"0 (153,026); 1 (10,109)"
+Veteran Exemption Indicator(s),1 (or 2) if a veteran exemption is on record.,Inferred,100.0,5,"0 (161,633); 1 (1,493); 2 (7)"
+Tax Exemption Program Contract(s),"Contract number for a tax exemption program (e.g., Restoration Tax Abatement/industrial); 57 records.",Inferred,0.0,37,NOT AVAILABLE (9); 20210510 (2); 20190418 (2)
+Assessment Record Count,Number of assessment records combined into this row (multi-parcel bills).,Inferred,100.0,14,"1 (162,312); 2 (668); 3 (85)"
+Value Item Count,Number of value lines (land + improvement per parcel = 2× record count).,Inferred,100.0,14,"2 (162,312); 4 (668); 6 (85)"
+Parcel Record Count,Number of parcels on the bill.,Inferred,100.0,14,"1 (162,312); 2 (668); 3 (85)"
+Owner Record Count,Number of owner records.,Inferred,100.0,14,"1 (162,312); 2 (668); 3 (85)"
+Improvement Record Count,Number of improvement records.,Inferred,100.0,14,"1 (162,312); 2 (668); 3 (85)"
+Legal Description Record Count,Number of legal-description records.,Inferred,100.0,14,"1 (162,312); 2 (668); 3 (85)"
+Tax Exemption Program Record Count,1 if a TEP contract is attached (57 records).,Inferred,100.0,2,"0 (163,078); 1 (57)"
+Assessment Parcel Number(s),Same as Tax Bill #.,Confirmed,100.0,163135,101100224 (1); 101100227 (1); 101100301 (1)
+Homestead Percentage(s),Always 0 — use Value Homestead Percentage(s) instead.,Confirmed,100.0,1,"0 (163,135)"
+Restoration Tax Exemption Indicator(s),Always NA.,Confirmed,100.0,1,"NA (163,135)"
+Tax Account Number(s),Always 0.,Confirmed,100.0,1,"0 (163,135)"
+Assessment Place FIPS Code(s),Place code 960xx — xx tracks the assessor ward code.,Inferred,100.0,15,"96009 (49,518); 96007 (21,934); 96013 (21,231)"
+Assessment Taxpayer ID(s),Always 0 (suppressed).,Confirmed,100.0,1,"0 (163,135)"
+Assessment Contact Name(s),"Contact person (0.6% filled, mostly organizations).",Confirmed,0.6,516,"LOUIS CAPO, EXECUTIVE DIRECTOR (211); TERRELL CLAYTON (36); PASTOR REGINALD LANDRY (13)"
+Assessment Mailing Address 1,Mailing address line 1. Often holds 'ET AL'/'C/O …' rather than a street.,Confirmed,100.0,107387,"ET AL (5,356); ETAL (5,250); C/O CITY OF NEW ORLEANS (2,210)"
+Assessment Mailing Address 2,Mailing line 2; 'NOT AVAILABLE' when blank.,Confirmed,100.0,21265,"NOT AVAILABLE (133,230); SUITE 219 (222); SUITE 1114 (216)"
+Assessment Mailing Address 3,"City, state, ZIP of mailing address.",Confirmed,100.0,5516,"NEW ORLEANS LA 70122 (14,226); NEW ORLEANS LA 70115 (11,015); NEW ORLEANS LA 70117 (10,222)"
+Value Quantity Value(s),Always 0.,Confirmed,100.0,1,"0 (163,135)"
+Value Unit Code(s),"Order of value lines: L = land, I = improvement.",Inferred,100.0,2,"L | I (89,284); I | L (73,851)"
+LTC Subclass Code(s),"LTC property sub-class codes, one per value line (e.g., 3400 | 4000). 3400 appears on nearly every record (likely residential land); 4000/4020/4099 on residential improvements; 3600/45xx on commercial. Official code list not found.",Unknown,100.0,187,"3400 | 4000 (42,538); 4000 | 3400 (35,441); 3400 | 4020 (15,907)"
+Value Other Exemption Code(s),"Type of full exemption for EX records: 4 ≈ government (City, HANO, NORA, State), 5 ≈ religious, 6 ≈ nonprofit/hospital/industrial board, 1 ≈ Industrial Development Board, 2 ≈ PILOT/housing partnerships. Inferred from top owners only.",Unknown,100.0,6,"0 (153,026); 4 (6,246); 5 (2,079)"
+Homestead Type Code(s),"1 = homestead on record, 0 = none; 2 on 7 records (unknown).",Inferred,100.0,5,"0 (98,262); 1 (64,751); 0 | 1 (67)"
+Value Homestead Percentage(s),"Owner's homestead share (100.00, 050.00, 033.33…) — pro-rata homestead.",Confirmed,39.8,241,"100.00 (62,443); 050.00 (1,358); 033.33 (183)"
+Veteran Exemption Type Code(s),"1 = 50–69% rating ($2,500), 2 = 70–99% ($4,500), 3 = 100%/unemployable (full). Matches amounts on 96% of rows.",Inferred,100.0,6,"0 (161,633); 3 (989); 2 (338)"
+First Responder Exemption Type Code(s),1 if first responder exemption on record.,Confirmed,100.0,2,"0 (162,730); 1 (405)"
+Town-Range Value(s),Empty.,Confirmed,0.0,0,
+Section Number(s),Empty.,Confirmed,0.0,0,
+Parcel Place FIPS Code(s),Same as Assessment Place FIPS (ward-based).,Inferred,100.0,16,"96009 (49,518); 96007 (21,934); 96013 (21,231)"
+Tax District Number(s),Empty.,Confirmed,0.0,0,
+Owner Taxpayer ID(s),Always 0 (suppressed).,Confirmed,100.0,1,"0 (163,135)"
+Ownership Percentage(s),"Ownership share(s) of owners (100, 50, 33…). Blank on 30%.",Confirmed,70.4,107,"100 (74,881); 50 (35,564); 25 (1,001)"
+Owner Contact Name(s),Same as Assessment Contact Name.,Confirmed,0.6,515,LOUIS CAPO  EXECUTIVE DIRECTOR (211); TERRELL CLAYTON (36); PASTOR REGINALD LANDRY (13)
+Owner Mailing Address 1,Owner mailing line 1 (same as Assessment Mailing Address 1).,Confirmed,99.9,107375,"ET AL (5,356); ETAL (5,250); C/O CITY OF NEW ORLEANS (2,210)"
+Owner Mailing Address 2,Owner mailing line 2.,Confirmed,18.3,21244,SUITE 219 (222); SUITE 1114 (216); 5002 DODGE ST 203 (176)
+Owner Mailing Address 3,Owner city/state/ZIP.,Confirmed,100.0,5516,"NEW ORLEANS LA 70122 (14,226); NEW ORLEANS LA 70115 (11,015); NEW ORLEANS LA 70117 (10,222)"
+TEP Business Name(s),"Business on a tax exemption program contract (e.g., Folger Coffee).",Confirmed,0.0,31,FOLGER COFFEE COMPANY (6); THE FOLGER COFFEECO (5); SUMMIT NOLA IV LLC (2)
+TEP Contract Start Date(s),TEP contract start.,Confirmed,0.0,11,08/01/2023 (11); 08/01/2021 (11); 08/01/2022 (9)
+TEP Contract End Date(s),TEP contract end.,Confirmed,0.0,10,07/31/2026 (13); 07/31/2027 (12); 07/31/2028 (9)
+TEP Contract Status Type(s),Empty.,Confirmed,0.0,0,
+TEP Original Contract Amount(s),Original contract (investment) amount.,Inferred,0.0,40,7500000 (4); 0 (4); 320000 (2)
+TEP Revised Contract Amount(s),Revised contract amount.,Inferred,0.0,29,0 (16); 10119754 (4); 180800 (2)
+TEP Exemption Percentage(s),Share of value exempted under the TEP.,Inferred,0.0,18,0 (31); 100 (10); 44 (1)
+TEP Fair Market Value(s),Market value covered by the TEP.,Inferred,0.0,47,0 (10); 10119800 (2); 1030000 (1)
+TEP Assessed Value(s),Assessed value covered by the TEP.,Inferred,0.0,48,0 (10); 58020 (1); 27120 (1)
+TEP Exempt Taxes(s),Always 0.,Confirmed,0.0,1,0 (57)
+TEP Renewed Contract Start Date(s),Empty.,Confirmed,0.0,0,
+TEP Renewed Contract End Date(s),Empty.,Confirmed,0.0,0,
+TEP Penalty Year(s),Always 0.,Confirmed,0.0,1,0 (57)
+TEP Industrial Exemption Type(s),Codes 0/1/3 — program type (ITEP vs. Restoration Tax Abatement?) not documented.,Unknown,0.0,3,3 (43); 0 (12); 1 (2)
+LTC Source Archive,Name of the LTC zip file the row came from (one per district).,Confirmed,100.0,7,"ORLEANSDISTRICT3_2026_TAXROLL.zip (75,706); ORLEANSDISTRICT5_2026_TAXROLL.zip (21,231); ORLEANSDISTRICT6_2026_TAXROLL.zip (17,806)"
+LTC Source URL,URL of the LTC zip file.,Confirmed,100.0,7,"https://stax.latax.la.gov/TaxRollsFolder (75,706); https://stax.latax.la.gov/TaxRollsFolder (21,231); https://stax.latax.la.gov/TaxRollsFolder (17,806)"

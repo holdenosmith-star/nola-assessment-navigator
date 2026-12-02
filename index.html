@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOLA Assessment Navigator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#1a2433; --muted:#5b6676; --tile:#1d4e9e; --tile-ink:#ffffff;
+  --tint:#e9eff9; --line:#d5dde9; --gold:#e4b32a; --gold-bg:#fff7dc; --gold-ink:#6b4d00;
+  --user:#1d4e9e; --focus:#e4b32a;
+}
+@media (prefers-color-scheme: dark){
+  :root{--paper:#121a26;--ink:#e6ebf3;--muted:#9aa6b8;--tile:#7fa6e6;--tile-ink:#0f1722;--tint:#1a2638;--line:#2c3a50;--gold:#e8bf4a;--gold-bg:#2c2412;--gold-ink:#f1d488;--user:#2d5aa8;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif}
+a{color:var(--tile);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+
+/* Hero: a sidewalk street-name tile */
+.tile{position:relative;padding:26px 28px 22px;background:var(--paper);border:3px solid var(--tile);
+  box-shadow:inset 0 0 0 5px var(--paper), inset 0 0 0 8px var(--tile)}
+.tile::before,.tile::after{content:"";position:absolute;top:8px;width:18px;height:18px;
+  background:conic-gradient(var(--tile) 25%,transparent 0 50%,var(--tile) 0 75%,transparent 0) 0 0/9px 9px}
+.tile::before{left:8px}.tile::after{right:8px}
+.tile h1{margin:0;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;color:var(--tile);
+  font-size:clamp(2.5rem,8vw,4rem);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+.tile p{margin:12px 0 0;color:var(--ink);font-size:1.05rem;max-width:56ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.jump a{display:inline-block;padding:7px 14px;border:2px solid var(--tile);color:var(--tile);text-decoration:none;font-weight:600;font-size:.92rem;border-radius:3px}
+.jump a:hover{background:var(--tile);color:var(--tile-ink)}
+
+.banner{margin:22px 0 0;padding:12px 16px;background:var(--gold-bg);color:var(--gold-ink);border-left:6px solid var(--gold);font-size:.92rem;line-height:1.5}
+.banner b{font-weight:700}
+
+/* Sections */
+section.tool{margin-top:40px}
+section.tool>h2{font-size:1.4rem;font-weight:700;margin:0 0 4px;padding-bottom:6px;border-bottom:3px solid var(--tile);display:inline-block}
+p.hint{margin:8px 0 14px;color:var(--muted);font-size:.93rem;max-width:66ch}
+
+/* Inputs & buttons */
+input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:4px}
+input:focus,select:focus,textarea:focus{border-color:var(--tile)}
+.lrow{display:flex;gap:8px}.lrow input{flex:1;min-width:0;padding:11px 12px}
+.lrow button,.lbtn,button.send{background:var(--tile);color:var(--tile-ink);border:0;border-radius:4px;padding:0 20px;min-height:46px;font:inherit;font-weight:700;cursor:pointer}
+.lrow button:hover,.lbtn:hover,button.send:hover{filter:brightness(1.1)}
+button:disabled{opacity:.5;cursor:default}
+.lctl{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.lctl select{padding:10px;max-width:100%;flex:1 1 260px}
+.seg{display:inline-flex;border:2px solid var(--tile);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:var(--paper);color:var(--tile);padding:0 14px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--tile);color:var(--tile-ink)}
+
+/* Results */
+#lres,#lout{margin-top:14px}
+table.prop{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
+table.prop td{padding:7px 4px;border-bottom:1px solid var(--line)}
+table.prop td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+table.prop tr:nth-last-child(2) td,table.prop tr:last-child td{border-bottom-color:var(--tile)}
+.pick{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:2px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.pick:hover{border-color:var(--tile)}
+.note{font-size:.84rem;color:var(--muted)}
+.lsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:12px 0;border:2px solid var(--tile)}
+.lsum div{padding:10px 12px;font-size:.84rem;color:var(--muted);border-right:1px solid var(--line)}
+.lsum div:last-child{border-right:0}
+.lsum b{display:block;font-size:1.35rem;color:var(--tile);font-variant-numeric:tabular-nums}
+.li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}.li .p{font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Address suggestions */
+.ac{position:relative;flex:1;min-width:0;display:flex}
+.ac input{flex:1;min-width:0;padding:11px 12px}
+#acl{position:absolute;left:0;right:0;top:100%;z-index:20;margin:4px 0 0;padding:4px 0;list-style:none;background:var(--paper);border:2px solid var(--tile);border-radius:4px;max-height:320px;overflow:auto}
+#acl[hidden]{display:none}
+#acl li{padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:.95rem}
+#acl li .m{color:var(--muted);font-size:.82rem;white-space:nowrap}
+#acl li[aria-selected="true"],#acl li:hover{background:var(--tint)}
+#acl li.empty{cursor:default;color:var(--muted)}
+#acl li.empty:hover{background:none}
+
+a.zlink{display:inline-block;margin:8px 0 2px;padding:8px 14px;border:2px solid var(--tile);border-radius:4px;color:var(--tile);font-weight:700;text-decoration:none}
+a.zlink:hover{background:var(--tile);color:var(--tile-ink)}
+
+/* Ratings */
+table.prop td.r{width:1%;white-space:nowrap;padding-right:10px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:2px solid transparent}
+.dot.g{background:#2e8b57}.dot.y{background:#e4b32a}.dot.r{background:#c63d2f}.dot.n{background:transparent;border-color:var(--muted)}
+.rt{font-size:.82rem;color:var(--muted);display:block;font-weight:400}
+table.prop td.v{text-align:right;white-space:nowrap;padding-left:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 2px;font-size:.84rem;color:var(--ink)}
+@media (prefers-color-scheme: dark){.dot.g{background:#4fbf85}.dot.r{background:#e5675a}}
+
+/* Chat */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{border:2px solid var(--line);background:var(--tint);color:var(--ink);padding:7px 12px;border-radius:4px;font:inherit;font-size:.88rem;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--tile)}
+#log{display:flex;flex-direction:column;gap:14px}
+.msg{padding:14px 16px;max-width:100%;border-radius:4px}
+.msg.user{align-self:flex-end;background:var(--user);color:#fff;max-width:85%}
+.msg.bot{background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--tile)}
+.msg.bot p{margin:0 0 .6em}.msg.bot p:last-child{margin-bottom:0}
+.msg.bot ul{margin:.2em 0 .6em 1.2em;padding:0}
+.sources{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.86rem}
+.sources h4{margin:0 0 4px;font-size:.9rem;font-weight:700;color:var(--ink)}
+.sources ol{margin:0;padding-left:1.3em}
+.contact{margin-top:10px;font-size:.86rem;color:var(--ink);background:var(--tint);padding:8px 10px;border-radius:4px}
+.mode{font-size:.78rem;color:var(--muted);margin-top:8px}
+.typing{color:var(--muted);font-style:italic}
+form#f{display:flex;gap:8px;margin-top:16px}
+textarea{flex:1;resize:vertical;min-height:56px;padding:13px 12px;line-height:1.4}
+details{margin-top:44px;font-size:.9rem;color:var(--muted);border-top:3px solid var(--tile);padding-top:12px}
+details summary{cursor:pointer;font-weight:600;color:var(--ink)}
+@media (max-width:520px){body{font-size:16px}.tile{padding:22px 18px 18px}.lrow button{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="tile">
+    <h1>NOLA Assessment Navigator</h1>
+    <p>Plain-language answers about property values, tax bills, exemptions and appeals in New Orleans, with a source for every fact.</p>
+  </header>
+  <nav class="jump" aria-label="Sections"><a href="#ask">Ask a question</a><a href="#lookup">Look up a property</a><a href="#listings">Find listings</a></nav>
+  <div class="banner" role="note"><b>Student prototype.</b> Not an official tool of the Orleans Parish Assessor, the City of New Orleans or the Louisiana Tax Commission. General information only, not legal or tax advice. Facts current as of Nov. 15, 2026. Check anything important with the Assessor's Office: (504) 754-8811, nolaassessor.com.</div>
+
+  <section class="tool" id="ask" aria-label="Ask a question">
+    <h2>Ask a question</h2>
+    <div class="chips" id="chips"></div>
+    <div id="log" aria-live="polite"></div>
+    <form id="f">
+      <textarea id="q" rows="1" placeholder="Ask about values, tax bills, homestead or appeals" aria-label="Your question"></textarea>
+      <button class="send" id="send" type="submit">Ask</button>
+    </form>
+  </section>
+
+  <section class="tool" id="lookup" aria-label="Look up my property">
+    <h2>Look up a property</h2>
+    <p class="hint">Start typing a New Orleans street address and pick it from the list (no names). Data: Louisiana Tax Commission's certified tax-year-2026 roll for Orleans Parish. After a match, the chat can answer questions about that record.</p>
+    <form class="lrow" id="lf" autocomplete="off"><div class="ac"><input id="la" placeholder="Start typing, e.g. 1630 Martin Luther King" aria-label="Street address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acl"><ul id="acl" role="listbox" aria-label="Matching addresses" hidden></ul></div><button type="submit">Find</button></form>
+    <div id="lres" aria-live="polite"></div>
+  </section>
+
+  <section class="tool" id="listings" aria-label="Homes for sale and rent by district">
+    <h2>Find homes for sale or rent</h2>
+    <p class="hint">Live Zillow listings, grouped by the Assessor's seven districts. Ward codes on the tax roll don't match City wards, so districts are used instead. Needs the Zillow connector in claude.ai.</p>
+    <div class="lctl">
+      <select id="ldist" aria-label="District"></select>
+      <div class="seg" role="group" aria-label="Listing type"><button type="button" id="lsale" class="on">For sale</button><button type="button" id="lrent">For rent</button></div>
+      <button type="button" class="lbtn" id="lgo">Show listings</button>
+    </div>
+    <div id="lout" aria-live="polite"></div>
+  </section>
+
+  <details>
+    <summary>How this works &amp; all sources</summary>
+    <p>Answers are written only from a small set of sourced facts built into this page. Every answer lists the sources it used. If the facts don't cover your question, the navigator says it doesn't know and points you to a person.</p>
+    <ol id="allsources"></ol>
+  </details>
+</div>
+
+<script>
+const SOURCES = {
+  S2:{t:"City of New Orleans Treasury — Millages: How Property Taxes Are Calculated",u:"https://nola.gov/next/treasury/topics/how-taxes-are-calculated/"},
+  S3:{t:"New Orleans City Council — Property Tax Assessments & Appeals Information",u:"https://council.nola.gov/resources/property-tax-assessments-and-appeals/"},
+  S4:{t:"Biz New Orleans — 2026 Orleans Assessments Open, Online Appeals Available",u:"https://bizneworleans.com/2026-orleans-assessments-open-online-appeals-available/"},
+  S5:{t:"Louisiana Constitution, Art. VII §18 (Ad Valorem Taxes)",u:"https://www.legis.la.gov/Legis/Law.aspx?d=206545"},
+  S6:{t:"Louisiana Legislative Auditor — Tax Year 2024 Quadrennial Reappraisal, Orleans Parish",u:"https://app.lla.la.gov/publicreports.nsf/0/f74bf8c6ffebdf7f86258a8d00657f6c/$file/000037d0b.pdf"},
+  S7:{t:"Biz New Orleans — Assessor notice on Homestead Exemptions & Special Assessments (2015)",u:"https://bizneworleans.com/orleans-assessor-williams-reminds-property-owners-to-ensure-homestead-exemptions-special-assessments-are-up-to-date/"},
+  S8:{t:"Orleans Parish Assessor — Appointment Scheduler",u:"https://oncehub.com/OrleansParishCustomerService"},
+  S9:{t:"Biz New Orleans — Assessment Rolls Open July 17 to Aug. 15 (2023 quadrennial)",u:"https://bizneworleans.com/assessment-rolls-open-for-public-inspection-july-17-to-aug-15/"},
+  S10:{t:"Ballotpedia — Louisiana Amendment 6 (2022), Orleans 10% cap",u:"https://ballotpedia.org/Louisiana_Limit_on_Assessed_Value_Increase_of_Reappraised_Property_in_Orleans_Parish_Amendment_(2022)"},
+  S11:{t:"Bureau of Governmental Research — About Your Property Taxes",u:"https://www.bgr.org/about-your-property-taxes/"},
+  S11b:{t:"Bureau of Governmental Research — Property tax trap for senior and disabled homeowners",u:"https://www.bgr.org/property-tax-senior-disabled-freeze/"},
+  S12:{t:"Kean Miller Louisiana Law Blog — Check Your Proposed Assessments",u:"https://www.keanmiller.com/insights/blog/louisiana-law-blog/property-taxpayers-check-your-proposed-assessments-before-the-deadline/"},
+  S14:{t:"Louisiana Illuminator — Voters approve 7 of 10 constitutional amendments (Nov. 2026)",u:"https://lailluminator.com/?p=36110"},
+  S15:{t:"Ballotpedia — Louisiana Amendment 2 (2022), disabled veteran exemptions",u:"https://ballotpedia.org/Louisiana_Property_Tax_Exemptions_for_Certain_Disabled_Veterans_and_Spouses_(2022)"},
+  S16:{t:"City of New Orleans — Treasury FAQ",u:"https://nola.gov/next/treasury/topics/faq/"},
+  S17:{t:"City of New Orleans — 2023 property tax bills announcement (interest)",u:"https://content.govdelivery.com/accounts/LANOLA/bulletins/33ff2a6"},
+  S19:{t:"Orleans Parish Assessor — Homestead, Disabled Veteran & Freeze flyer (2024)",u:"https://www.nolaassessor.com"},
+  S20:{t:"Orleans Parish Board of Review appeal forms BOR 1–5 & Letter of Authority (Assessor forms page)",u:"https://www.nolaassessor.com"},
+  S21:{t:"LAT property tax report forms (Assessor forms page)",u:"https://www.nolaassessor.com"},
+  S22:{t:"Louisiana Tax Commission Form 3103.A (on City Council appeals page)",u:"https://council.nola.gov/resources/property-tax-assessments-and-appeals/"},
+  S23:{t:"Orleans Parish Tax Appeal Hearing Advisory, 2025 (on City Council appeals page)",u:"https://council.nola.gov/resources/property-tax-assessments-and-appeals/"},
+  S25:{t:"Orleans Parish Assessor — Homestead Exemption Application",u:"https://www.nolaassessor.com"},
+  S26:{t:"Orleans Parish Assessor — Mailing Address Change & Homestead Removal forms",u:"https://www.nolaassessor.com"},
+  S27:{t:"Orleans Parish Assessor — Special Assessment Level (Freeze) Application",u:"https://www.nolaassessor.com"},
+  S28:{t:"Orleans Parish Assessor — Disabled Veteran's Exemption Application",u:"https://www.nolaassessor.com"},
+  S29:{t:"Orleans Parish Assessor — First Responder Exemption Application (rev. July 2026)",u:"https://www.nolaassessor.com"},
+  S30:{t:"Application for Exemption — Nonprofit Real Estate & Business Personal Property",u:"https://www.nolaassessor.com"},
+  S34:{t:"Louisiana Legislature — SB 164 (2018), Act 718",u:"https://legis.la.gov/Legis/BillInfo.aspx?i=233509"},
+  S35:{t:"Ballotpedia — Louisiana Amendment 3 (2023), first responder property tax exemption",u:"https://ballotpedia.org/Louisiana_Property_Tax_Exemptions_for_First_Responders_Amendment_(2023)"},
+  S36:{t:"Louisiana Tax Commission — certified Orleans Parish tax roll, tax year 2026",u:"https://stax.latax.la.gov/"},
+  S37:{t:"Zillow — live for-sale and for-rent listings (via the viewer's Zillow connector)",u:"https://www.zillow.com/new-orleans-la/"},
+  S18:{t:"Louisiana Law Blog — submit evidence to assessor before BOR deadline",u:"https://www.louisianalawblog.com/?p=6545"}
+};
+
+const KB = [
+ {id:"F1",topic:"roles",k:"who assessor council treasury sets value rate millage collect",text:"The Orleans Parish Assessor sets property values and assessments and approves exemptions, including homestead. The City Council and other taxing bodies set millage rates. The City's Bureau of the Treasury mails bills and collects payments.",s:["S2"]},
+ {id:"F2",topic:"values",k:"fair market value mass appraisal model sales how value set determine why went up increase",text:"The Assessor determines fair market value using mass appraisal: a model built from validated arm's-length sales, with sale prices time-adjusted to a valuation date (January 1, 2023 for the current cycle). Fair market value is the price a willing, informed buyer and seller would agree on.",s:["S6","S5"]},
+ {id:"F3",topic:"values",k:"sales chasing sold recently purchase price",text:"State rules prohibit 'sales chasing' — basing one property's assessment only on its own sale price. The Legislative Auditor found about 3,803 single- and two-family homes were potentially sales-chased in the 2024 reappraisal; the Assessor disagreed with the recommendation to stop.",s:["S6"]},
+ {id:"F4",topic:"values",k:"ratio study accurate accuracy audit",text:"The Legislative Auditor's study of the 2024 reappraisal found Orleans values within accepted accuracy ranges (median ratio 97.3% of sale prices). Total fair market value was about $51.5 billion across 153,628 parcels.",s:["S6"]},
+ {id:"F5",topic:"assessed",k:"assessed value percent 10% 15% ratio residential commercial land",text:"Assessed value is a fixed share of fair market value: 10% for land and residential improvements, 15% for other property such as commercial buildings and business personal property. A $300,000 home has an assessed value of $30,000.",s:["S5"]},
+ {id:"F6",topic:"millage",k:"mill millage rate what is a mill 121.20 citywide",text:"A mill is $1 of tax per $1,000 of taxable value. The 2026 citywide total is 121.20 mills (2025: 121.20; 2024: 123.20; 2023: 134.53). Three police and fire millages totaling 11.51 mills apply without the homestead exemption; the other 109.69 mills apply after homestead.",s:["S2"]},
+ {id:"F7",topic:"millage",k:"special district levee downtown security flat fee neighbor higher bill",text:"Special districts add to some bills: the levee district (about 10.79 mills), the Downtown Development District (13.73 mills), and neighborhood security districts that charge flat fees (for example, Lakeview Crime Prevention District, $150). This is one reason neighbors' bills can differ.",s:["S2"]},
+ {id:"F8",topic:"bill",k:"worked example calculate estimate bill tax how much 300,000",text:"Worked example using 2026 citywide millage (excluding special districts): a $300,000 home has a $30,000 assessed value. With homestead, $22,500 × 109.69 mills ÷ 1,000 = $2,468.03, plus $30,000 × 11.51 police/fire mills ÷ 1,000 = $345.30, for about $2,813.33. Without homestead: $30,000 × 121.20 ÷ 1,000 = $3,636.00.",s:["S2","S5"]},
+ {id:"F9",topic:"bill",k:"due date pay late interest january 31 when is bill due delinquent",text:"Orleans property tax bills are usually mailed in late December or January and are typically due January 31; the City sometimes extends the deadline (the 2025 deadline was February 28). Late taxes accrue interest at 1% per month.",s:["S16","S17"]},
+ {id:"F10",topic:"taxyear",k:"tax year 2027 2026 one year ahead",text:"Orleans Parish runs one tax year ahead of other Louisiana parishes: the assessment rolls opened in summer 2026 are for tax year 2027.",s:["S12","S3"]},
+ {id:"F11",topic:"homestead",k:"homestead exemption 75,000 7,500 primary residence domicile",text:"The homestead exemption removes most property taxes on the first $75,000 of market value ($7,500 of assessed value) of the home you own and live in as your primary residence. A person or married couple can have only one.",s:["S2"]},
+ {id:"F12",topic:"x",k:"apply homestead how documents bring proof appointment entergy bill virtual",text:"To apply for homestead, all owners who live in the home must appear in person at the Assessor's Office (virtual appointments are available through nolaassessor.com). Bring: (1) proof of ownership (act of sale or warranty deed); (2) a valid Louisiana driver's license or state ID with the property address; and (3) a current unpaid Entergy bill for the property OR a landline phone or cable bill (DirecTV, Dish, or Cox). Sewerage & Water Board bills are not accepted as proof of residence.",s:["S19","S8"]},
+ {id:"F13",topic:"x",k:"reapply every year permanent renew crime two homesteads married couple",text:"Once granted, the homestead exemption is permanent as long as you own and live in the home — no yearly reapplication. You can't claim more than one homestead, and because Louisiana is a community property state, a married couple gets only one homestead on one property, even if they own properties separately.",s:["S25","S19"]},
+ {id:"F14",topic:"x",k:"senior 65 freeze special assessment level disabled disability income 100,000 150,000 apply documents",text:"The Special Assessment Level ('freeze') is for homestead owners who are 65 or older, permanently disabled, have a VA service-connected disability over 50%, or are the surviving spouse of a service member killed in action, MIA, or POW. It freezes assessed value, not the tax rate. The income limit is $100,000 (combined AGI of all owners); voters approved raising it to $150,000 on November 3, 2026, effective January 1, 2027. To apply, bring a Louisiana ID with the property address and proof of household income: a signed prior-year federal return, a Social Security award letter, or a pension award. W-2s and bank statements are not accepted.",s:["S27","S19","S5","S14"]},
+ {id:"F15",topic:"freeze",k:"freeze went down decrease credit refund overcharged",text:"BGR found that in Orleans, freezes also kept some assessments from going down after the 2023 reassessment. The Assessor's Office said it would send revised notices so the difference is credited toward 2027 taxes.",s:["S11b"]},
+ {id:"F16",topic:"x",k:"veteran disabled va rating 50 70 100 exemption apply certification",text:"Disabled veterans get more on top of homestead: a 50–69% VA rating exempts the next $2,500 of assessed value; 70–99% exempts the next $4,500; 100% (or individual unemployability) exempts the full assessed value. Temporary ratings don't qualify. To apply, the veteran owner brings a Louisiana ID with the property address, a Property Tax Benefits Certification stamped by a VA representative (VA Medical Center, 2400 Canal St., 2nd floor), and a current VA Benefit Summary letter.",s:["S28","S19","S15"]},
+ {id:"F17",topic:"phasein",k:"phase in act 718 50% increase jump big increase four years",text:"Act 718 of 2018, approved by voters in November 2018, created a phase-in: in a reappraisal year, if a homestead home's assessed value rises more than 50% over the prior year, the tax collector phases in the added tax from that increase over four years. It phases in the extra tax from the higher value, not a change in the tax rate. It doesn't cover increases from construction or improvements, and it stops if the home is sold.",s:["S34","S5"]},
+ {id:"F18",topic:"cap",k:"10% cap amendment limit increase",text:"A proposed 10% annual cap on assessment increases for Orleans homestead properties (2022 Amendment 6) failed narrowly statewide. It is not law.",s:["S10"]},
+ {id:"F19",topic:"reassessment",k:"reassessment every four years quadrennial last 2023 20%",text:"Louisiana's constitution requires all property to be reappraised at least every four years. Orleans' last parishwide reassessment was done in 2023 for tax year 2024, and total assessed values rose about 20%. Assessments for tax years 2024–2027 reflect market values as of January 1, 2023.",s:["S5","S4","S9"]},
+ {id:"F20",topic:"reassessment",k:"2027 reassessment next 2028 new values when find out",text:"Based on the four-year cycle (an inference, not an official announcement), the next quadrennial reassessment is expected to take effect for tax year 2028, with new values shown when the rolls open in summer 2027. As of November 2026 no official dates or valuation date have been announced in the sources used here.",s:["S5","S9"]},
+ {id:"F21",topic:"rollback",k:"rollback roll forward millage taxes go up reassessment revenue neutral",text:"After a reassessment, taxing bodies must roll their millage rates back so total collections stay about the same. They can 'roll forward' only after a public hearing and a two-thirds vote. After the 2023 reassessment, Orleans taxing bodies voted to reduce millages. Your own bill can still rise if your value rose more than average.",s:["S11","S4"]},
+ {id:"F22",topic:"x",k:"appeal steps how process informal formal board of review ltc court tax commission",text:"Appeal steps: (1) informal review with the Assessor during the open-rolls period; (2) a formal appeal to the Board of Review (the City Council acting independently); (3) a written appeal to the Louisiana Tax Commission on Form 3103.A within 10 business days of the Board's decision, with a copy of your Board appeal attached (it can be filed online at latax.state.la.us); (4) the courts. If the Assessor appeals the Board's decision, that doesn't count as an appeal by you. Each side has to file its own.",s:["S3","S22","S5"]},
+ {id:"F23",topic:"x",k:"evidence documents what to bring appraisal photos comparable form copies requested value bor",text:"The Board of Review appeal form is picked by property type (BOR 1 for homes and condos). It must state the value you think the property is worth (land, building, and total), or it won't be accepted. File 4 copies of the form and all evidence; incomplete forms or missing copies are denied. Evidence can include an appraisal, interior and exterior photos, a letter, or repair estimates. The Board weighs your recent sale price, comparable nearby sales, and a real-estate professional's opinion. Give the Assessor all your evidence before the deadline.",s:["S20","S3","S18"]},
+ {id:"F24",topic:"x",k:"deadline when appeal date missed 2026 2025 august 20 hearing",text:"The formal appeal deadline was August 20 in both 2025 and 2026; those dates have passed. Each year the rolls are open about July 15 to August 15, with the formal deadline a few business days after. In 2025, hearings were held September 15 – October 5 by phone, video, or in person at Delgado Community College. Check the current year's dates with the Assessor or at OrleansTaxAppeal.com, (504) 332-4034.",s:["S3","S23"]},
+ {id:"F25",topic:"appeal",k:"where go location office city hall algiers lakeview",text:"During open rolls, owners can meet Assessor staff at City Hall (1300 Perdido St.), the Algiers Courthouse (225 Morgan St.), or Lakeview Christian Center (5885 Fleur De Lis Dr.). Appointments must be booked at least 24 hours ahead; walk-ins are first-come, first-served.",s:["S4"]},
+ {id:"F26",topic:"appeal",k:"board of review cannot homestead denial freeze disability",text:"The Board of Review cannot hear appeals of homestead denials, age freezes, or disability determinations — those are handled by the Assessor.",s:["S3"]},
+ {id:"F27",topic:"contacts",k:"contact phone call help human person",text:"Contacts: Orleans Parish Assessor (values, exemptions, filing appeals) (504) 754-8811, info@orleansassessors.com, nolaassessor.com. City Council Central Staff (Board of Review) (504) 658-1080; hearing schedules at OrleansTaxAppeal.com. Bills and payments: NOLA 311 — dial 311 or (504) 539-3266.",s:["S2","S3"]},
+ {id:"F28",topic:"x",k:"mailing address change move moved homestead removed remove",text:"Warning: changing your mailing address with the Assessor removes the homestead exemption on the property (if you have one). Address changes are accepted only by mail (P.O. Box 53406, New Orleans, LA 70153) or in person, not by fax or email, and need a copy of your ID. Owners who move out use the Assessor's 'Requested Removal of Homestead Exemption' form.",s:["S26"]},
+ {id:"F29",topic:"x",k:"freeze value decrease waiver refreeze lower construction 25% retroactive sold death",text:"Freeze rules on the application: if your home's value goes down, you must file a waiver form before August 15 to cancel the freeze and re-freeze at the lower assessment. Construction that raises value more than 25% cancels the freeze. Freezes aren't retroactive. A sale, transfer, or the owner's death ends the freeze on December 31 of that year.",s:["S27"]},
+ {id:"F30",topic:"x",k:"first responder police officer firefighter fire ems emt paramedic deputy sheriff dispatcher public works exemption",text:"Homestead owners who work full time for a public agency in Orleans Parish as peace officers, firefighters, certified emergency personnel, emergency operators or dispatchers, or public works employees can apply for an additional first responder exemption. A 2023 constitutional amendment lets parishes grant up to $2,500 of assessed value (about $25,000 of market value), and the 2026 Orleans tax roll shows it being granted at $2,500 (379 parcels; a few smaller, likely partial-ownership amounts). You must live in the same parish as your employer. Apply by August 15 with an employment verification letter on agency letterhead and a valid ID; reapply every year.",s:["S29","S35","S36"]},
+ {id:"F31",topic:"x",k:"partial ownership co-owner heirs share percent pro rata",text:"If you own less than 100% of the home, homestead is granted for your share (pro rata). Other owners who live there must also prove residency and sign the application to get their share. If your mailing address isn't the property address, a recorded power of attorney is required.",s:["S25"]},
+ {id:"F32",topic:"x",k:"lat form self report april 1 waive right appeal penalty",text:"The Assessor may mail owners a LAT property report form (LAT 1 for homes). It's due by April 1 or within 45 days of receiving it, whichever is later. The forms warn that not filing can waive your right to appeal your assessment and can bring a money penalty.",s:["S21"]},
+ {id:"F33",topic:"x",k:"nonprofit church charity exemption organization",text:"Nonprofit property exemptions are not automatic. The organization must file an application for each property (including vacant lots) with its 501(c)(3) letter, latest Forms 990/990-T, articles of incorporation, and Louisiana nonprofit certification, and should pay any bill while the application is pending.",s:["S30"]},
+ {id:"F34",topic:"x",k:"agent representative someone else file for me relative lawyer authorization",text:"If someone other than the taxpayer of record files a Board of Review appeal, an original notarized Letter of Authority must be filed with it.",s:["S20"]},
+ {id:"F35",topic:"x",k:"false claim fraud penalty hotline",text:"Knowingly giving false information to get a tax exemption can bring up to a $500 fine and six months in jail under state law. The Assessor runs an Exemption Fraud Hotline at (504) 754-8929.",s:["S29"]}
+];
+
+const CONTACT = "Talk to a person: Orleans Parish Assessor, (504) 754-8811 · nolaassessor.com. Bills: NOLA 311, (504) 539-3266.";
+const STARTERS = [
+ "How does the Assessor decide what my home is worth?",
+ "How is my tax bill calculated?",
+ "How do I apply for the homestead exemption?",
+ "I just turned 65 — can I freeze my assessment?",
+ "What does the 2027 reassessment mean for me?",
+ "What's the deadline to appeal, and what do I bring?"
+];
+
+const log = document.getElementById("log"), q = document.getElementById("q"), sendBtn = document.getElementById("send");
+const history = [];
+let sample = null;
+(async()=>{ try{ sample = await window.claude?.use?.("sample"); }catch(e){ sample=null; } })();
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function fmt(text){
+  const blocks = esc(text).split(/\n{2,}/);
+  return blocks.map(b=>{
+    const lines=b.split("\n");
+    if(lines.every(l=>/^\s*[-•]\s+/.test(l))) return "<ul>"+lines.map(l=>"<li>"+l.replace(/^\s*[-•]\s+/,"")+"</li>").join("")+"</ul>";
+    return "<p>"+b.replace(/\n/g,"<br>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+"</p>";
+  }).join("");
+}
+function addMsg(cls, html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;log.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});return d;}
+function sourcesHtml(ids){
+  const uniq=[...new Set(ids)].filter(id=>SOURCES[id]);
+  if(!uniq.length) return "";
+  return '<div class="sources"><h4>Sources</h4><ol>'+uniq.map(id=>`<li><a href="${SOURCES[id].u}" target="_blank" rel="noopener">${esc(SOURCES[id].t)}</a></li>`).join("")+"</ol></div>";
+}
+
+function retrieve(question, n=5){
+  const words=question.toLowerCase().replace(/[^a-z0-9%,. ]/g," ").split(/\s+/).filter(w=>w.length>2 && !["the","and","for","what","how","does","can","my","you","are","is","when","with","this","that","about","mean","will","parish","orleans","new","property"].includes(w));
+  return KB.map(f=>{
+    const hay=(f.k+" "+f.text).toLowerCase();
+    const kset=new Set(f.k.split(/\s+/));
+    let sc=0; words.forEach(w=>{ if(kset.has(w)) sc+=3; else if(new RegExp("\\b"+w.replace(/[^a-z0-9]/g,"")).test(hay)) sc+=1; });
+    return {f,sc};
+  }).filter(x=>x.sc>=3).sort((a,b)=>b.sc-a.sc).slice(0,n).map(x=>x.f);
+}
+
+const SYSTEM = `You are the NOLA Assessment Navigator, a STUDENT PROTOTYPE chatbot that explains property assessment in New Orleans (Orleans Parish, Louisiana). Today is November 15, 2026.
+RULES (follow all):
+1. Use ONLY the FACTS below. Do not use outside knowledge. Every factual sentence must come from a fact you list in "used".
+2a. If a fact [L1] (a Zillow listings summary the user loaded) is present, you may report its numbers, citing L1. Never call a price high, low, fair or a good deal, never predict prices, and never recommend where to buy or rent.
+2. If a fact [P1] (the user's looked-up property record) is present, you may explain what that record shows (values, exemptions on record, the estimate), citing P1. Never say whether the owner is legally eligible for something; say what the record shows and who decides. If the facts don't answer the question, or the question is about another parish, a specific person's eligibility, or a property not in P1, say "I don't know" (or that it's outside what you can answer) and point to the right contact. Set "answered" false.
+3. No legal or tax advice. Never tell the user whether THEY qualify, should appeal, or what value to claim. Explain general rules and say the Assessor decides.
+4. If a fact is labeled an inference or sources conflict, say so plainly.
+5. Plain language, about 8th-grade level, 60-180 words. Short paragraphs; "- " bullets allowed. No URLs (the page adds sources).
+Return ONLY JSON: {"answer": string, "used": [fact ids], "answered": boolean}`;
+
+async function askClaude(question){
+  const facts = KB.map(f=>`[${f.id}] ${f.text}`).join("\n") + (currentParcel?`\n[P1] ${parcelFacts(currentParcel)}`:"") + (listingSummary?`\n[L1] ${listingFacts()}`:"");
+  const convo = history.slice(-4).map(h=>`${h.role==="user"?"User":"Navigator"}: ${h.content}`).join("\n");
+  const prompt = `${SYSTEM}\n\nFACTS:\n${facts}\n\n${convo?"RECENT CONVERSATION:\n"+convo+"\n\n":""}QUESTION: ${question}`;
+  const out = await sample.json(prompt, {cache:false, modelTier:"quick"});
+  if(!out || typeof out.answer!=="string") throw new Error("bad response");
+  const usedP = (out.used||[]).includes("P1") && currentParcel;
+  const usedL = (out.used||[]).includes("L1") && listingSummary;
+  const used = (out.used||[]).filter(id=>KB.find(f=>f.id===id));
+  const srcIds = used.flatMap(id=>KB.find(f=>f.id===id).s).concat(usedP?["S36","S2"]:[]).concat(usedL?["S37","S36"]:[]);
+  return {answer:out.answer, srcIds, answered: out.answered!==false && (used.length>0||usedP||usedL)};
+}
+
+const OTHER_PARISH=/\b(jefferson|st\.? tammany|saint tammany|st\.? bernard|plaquemines|east baton rouge|baton rouge|lafayette|caddo|kenner|metairie|slidell)\b/i;
+const ADVICE=/\b(should i|do i qualify|am i eligible|will i qualify|is it worth)\b/i;
+function fallbackAnswer(question){
+  if(OTHER_PARISH.test(question)) return {answer:"I don't know — I only cover Orleans Parish (New Orleans). Other parishes have their own assessor, rates, and deadlines, so please contact that parish's assessor's office.", srcIds:[], answered:false, fb:true};
+  if(ADVICE.test(question)){
+    const hits=retrieve(/appeal/i.test(question)?"appeal steps evidence deadline":question,3);
+    return {answer:"I can't tell you what to do with your own property — that's a decision for you, and the Assessor decides eligibility. Here's how the process works:\n\n"+hits.map(h=>"- "+h.text).join("\n"), srcIds:hits.flatMap(h=>h.s), answered:hits.length>0, fb:true};
+  }
+  if(currentParcel && /\b(my|mine|this|record|property|house|home)\b/i.test(question)){
+    const hits = retrieve(question, 2);
+    return {answer:"From your property record:\n\n- "+parcelFacts(currentParcel).split(/(?<=\.) (?=[A-Z])/).join("\n- ")+(hits.length?"\n\nRelated general rules:\n\n"+hits.map(h=>"- "+h.text).join("\n"):""), srcIds:["S36","S2"].concat(hits.flatMap(h=>h.s)), answered:true, fb:true};
+  }
+  const hits = retrieve(question, 3);
+  if(!hits.length) return {answer:"I don't know — that isn't covered by the sourced facts I have. The Orleans Parish Assessor's Office can help.", srcIds:[], answered:false, fb:true};
+  return {answer:"Here is what my sources say:\n\n"+hits.map(h=>"- "+h.text).join("\n"), srcIds:hits.flatMap(h=>h.s), answered:true, fb:true};
+}
+
+async function ask(question){
+  question=question.trim(); if(!question) return;
+  addMsg("user", esc(question));
+  history.push({role:"user",content:question});
+  q.value=""; sendBtn.disabled=true;
+  const pending = addMsg("bot",'<span class="typing">Looking through the sources…</span>');
+  let r;
+  try{
+    if(!sample) throw new Error("no sample");
+    r = await askClaude(question);
+  }catch(e){
+    r = fallbackAnswer(question);
+    if(e && e.code==="not_granted") sample=null;
+  }
+  let html = fmt(r.answer);
+  if(r.answered && r.srcIds.length) html += sourcesHtml(r.srcIds);
+  else html += '<div class="sources"><h4>Sources</h4>No source covers this question, so I can\'t answer it.</div>';
+  html += `<div class="contact">${esc(CONTACT)}</div>`;
+  if(r.fb) html += '<div class="mode">Basic search mode (AI answers unavailable in this view) — showing matching sourced facts.</div>';
+  pending.innerHTML = html;
+  history.push({role:"assistant",content:r.answer});
+  sendBtn.disabled=false; q.focus();
+}
+
+// ---------- Layer 2: property lookup (mirrors data/matcher.py) ----------
+const SUFFIX={STREET:"ST",AVENUE:"AV",AVE:"AV",BOULEVARD:"BL",BLVD:"BL",DRIVE:"DR",ROAD:"RD",PLACE:"PL",COURT:"CT",HIGHWAY:"HW",HWY:"HW",LANE:"LN",PARKWAY:"PW",PKWY:"PW",CIRCLE:"CR",CIR:"CR",WAY:"WY",TERRACE:"TR",TER:"TR",PLAZA:"PZ"};
+const DIRS=new Set(["N","S","E","W","NORTH","SOUTH","EAST","WEST"]), UNITW=new Set(["APT","APARTMENT","UNIT","STE","SUITE","#","NO"]);
+const ALIASES=[[/\bMARTIN LUTHER KING( JR)?\b/g,"MARTIN L KING"],[/\bM ?L ?K( JR)?\b/g,"MARTIN L KING"],[/\bO ?C HALEY\b/g,"ORETHA C HALEY"],[/\bGENERAL\b/g,"GEN"]];
+function normAddr(addr,keepDirs=true){
+  let a=addr.toUpperCase().trim().replace(/\./g," ").replace(/\s+/g," ");
+  for(const [p,r] of ALIASES) a=a.replace(p,r);
+  a=a.replace(/\b(NEW ORLEANS|NOLA)\b.*$/,"").replace(/\bLA\b\s*\d{5}(-\d{4})?\s*$/,"");
+  a=a.replace(/#/g," # ").replace(/[.,]/g," ");
+  const t=a.split(/\s+/).filter(Boolean), out=[];
+  t.forEach((w,i)=>{ if(UNITW.has(w))return; if(w==="SAINT")w="ST"; if(SUFFIX[w])w=SUFFIX[w]; if(!keepDirs&&DIRS.has(w)&&i>0&&i<t.length-1)return; out.push(w); });
+  return out.join(" ");
+}
+function shardKey(n){let t=n.split(" "); if(t.length&&/^\d/.test(t[0]))t=t.slice(1); if(t.length>1&&["N","S","E","W"].includes(t[0]))t=t.slice(1); const c=(t[0]||"_")[0]; return /[A-Z]/.test(c)?c:"_";}
+function ratio(a,b){const m=a.length,n=b.length; if(!m||!n)return 0; const d=Array.from({length:m+1},(_,i)=>[i]); for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return 1-d[m][n]/Math.max(m,n);}
+const shardCache={};
+async function loadShard(k){ if(!shardCache[k]){ const r=await fetch("p/"+k+".json"); if(!r.ok) throw new Error("data file missing"); const j=await r.json();
+  shardCache[k]=j.rows.map(row=>Object.fromEntries(j.fields.map((f,i)=>[f,row[i]]))); } return shardCache[k]; }
+async function matchAddress(input){
+  const n=normAddr(input), nd=normAddr(input,false);
+  const recs=await loadShard(shardKey(nd));
+  const parts=r=>r.a.split(" | ").map(s=>s.trim());
+  const uniq=a=>[...new Map(a.map(r=>[r.b,r])).values()];
+  let hit=uniq(recs.filter(r=>parts(r).some(p=>normAddr(p)===n)));
+  if(hit.length) return {status:hit.length===1?"exact":"multiple",recs:hit};
+  hit=uniq(recs.filter(r=>parts(r).some(p=>normAddr(p,false)===nd)));
+  if(hit.length) return {status:hit.length===1?"exact_no_directional":"multiple",recs:hit};
+  hit=uniq(recs.filter(r=>parts(r).some(p=>{const q=normAddr(p,false); return q.startsWith(nd+" ")&&/^[0-9A-Z]{1,5}$/.test(q.slice(nd.length+1));})));
+  if(hit.length) return {status:hit.length===1?"exact_no_directional":"multiple",recs:hit};
+  const bm=nd.match(/^(.*\b(?:ST|AV|DR|BL|RD|PL|CT|HW|LN|PW|CR|WY|TR|PZ))\s+[0-9A-Z]{1,5}$/);
+  if(bm){ hit=uniq(recs.filter(r=>parts(r).some(p=>normAddr(p,false)===bm[1]))); if(hit.length) return {status:hit.length===1?"building_only":"multiple",recs:hit}; }
+  const m=nd.match(/^(\d+[A-Z]?)\s+(.*)$/);
+  if(m){ let best=null,bs=0;
+    for(const r of recs) for(const p of parts(r)){ const q=normAddr(p,false), mm=q.match(/^(\d+[A-Z]?)\s+(.*)$/); if(!mm||mm[1]!==m[1])continue; const s=ratio(m[2],mm[2]); if(s>bs){bs=s;best=mm[2];} }
+    if(best&&bs>=0.85){ hit=uniq(recs.filter(r=>parts(r).some(p=>normAddr(p,false)===m[1]+" "+best))); return {status:hit.length===1?"fuzzy":"multiple",recs:hit}; } }
+  return {status:"none",recs:[]};
+}
+const money=v=>"$"+Math.round(v).toLocaleString("en-US");
+const FREEZE={"1":"Yes (code 1 — most common freeze type; exact category not labeled in the roll)","2":"Yes (code 2)","3":"Yes (code 3)","4":"Yes (code 4)"};
+function estTax(r){ // 2026 citywide 121.20 mills (11.51 police/fire without homestead) + levee 10.79 East Bank / 10.81 West Bank (district 5)
+  const levee=r.d===5?10.81:10.79; return r.t*(109.69+levee)/1000 + (r.t+r.h)*11.51/1000; }
+let currentParcel=null, currentRatings="";
+function parcelFacts(r){
+  const lines=[`Property record (LTC certified roll, tax year 2026; values reflect the Assessor's Jan. 1, 2023 valuation): address ${r.a}; tax bill ${r.b}; assessment district ${r.d}${r.d===5?" (West Bank/Algiers)":""}.`,
+   `Market value: land ${money(r.lm)}, improvements ${money(r.im)}, total ${money(r.tm)}. Total assessed value ${money(r.ta)}.`,
+   `Exemptions on this record: homestead ${money(r.h)}; veteran ${money(r.v)}; first responder ${money(r.f)}; other ${money(r.x)}${r.s==="EX"?" (record is fully exempt status EX)":""}. Taxable assessed value ${money(r.t)}.`,
+   `Assessment freeze (special assessment level) flag: ${r.z?("yes, freeze code "+r.z):"none on record"}.`,
+   `How this record compares (district comparison and rule checks shown on the card): ${currentRatings}.`,
+   `Estimated 2026 citywide + levee tax for this record: about ${money(estTax(r))} (excludes Downtown Development District, security-district fees and other special charges; the actual bill is at nola.gov).`];
+  return lines.join(" ");
+}
+const DIST_PCT={"1C":{"n":1418,"lm":[45110,98700,476675,1154050],"im":[100020,222000,1119525,4464730],"tm":[222380,395300,1626225,5692620],"ta":[27523,48832,201700,731909],"t":[26645,48832,201700,731909],"est":[3517,6445,26622,96605]},"1R":{"n":6807,"lm":[10000,21000,67350,96380],"im":[126800,188850,414200,712400],"tm":[152060,226850,479850,790540],"ta":[13652,21705,47130,78512],"t":[10800,18850,44885,76112],"est":[1427,2529,5940,10078]},"1V":{"n":1137,"lm":[19160,30200,143000,318720],"tm":[19160,30200,143000,318720],"ta":[1916,3020,14300,31872],"t":[1916,3020,14300,31872],"est":[253,399,1887,4207]},"2C":{"n":1469,"lm":[44600,89600,286700,569000],"im":[121560,245200,929700,1693580],"tm":[224800,395700,1223000,2196340],"ta":[28588,49830,150870,275268],"t":[28172,49540,150710,275268],"est":[3718,6539,19892,36333]},"2R":{"n":13936,"lm":[34500,65700,191600,249000],"im":[148900,197900,390100,550900],"tm":[223300,304300,556100,752800],"ta":[19690,28310,54105,74030],"t":[15920,24620,49865,69440],"est":[2149,3300,6618,9227]},"2V":{"n":1082,"lm":[36000,61200,193500,294620],"tm":[36000,61200,193500,294620],"ta":[3600,6120,19350,29462],"t":[3600,6120,19350,29462],"est":[475,808,2554,3889]},"3C":{"n":2065,"lm":[8000,23600,161300,361560],"im":[39000,108800,460000,1043960],"tm":[76060,168500,639000,1358940],"ta":[10264,22180,83250,178966],"t":[10044,21800,83250,178966],"est":[1328,2879,10988,23622]},"3R":{"n":52949,"lm":[9000,12200,41700,82500],"im":[80100,105300,192900,273200],"tm":[96400,125800,235800,345900],"ta":[8350,11570,22430,33520],"t":[2690,6260,19000,29810],"est":[437,887,2543,3968]},"3V":{"n":15794,"lm":[1100,5800,21800,46800],"tm":[1100,5800,21800,46800],"ta":[110,580,2180,4680],"t":[110,580,2180,4680],"est":[15,77,288,618]},"4C":{"n":438,"lm":[26860,61425,255200,539060],"im":[100400,173625,606375,1153930],"tm":[163970,284325,900900,1626820],"ta":[21152,36298,109502,205150],"t":[21041,35652,109502,205150],"est":[2777,4706,14453,27078]},"4R":{"n":6048,"lm":[23000,33675,130200,195600],"im":[121570,177500,416725,683200],"tm":[154600,222100,536825,864730],"ta":[13071,20360,52155,83520],"t":[10327,17498,48740,80039],"est":[1399,2341,6461,10586]},"4V":{"n":799,"lm":[14680,23250,64900,130420],"tm":[14680,23250,64900,130420],"ta":[1468,2325,6490,13042],"t":[1468,2325,6490,13042],"est":[194,307,857,1721]},"5C":{"n":341,"lm":[18000,33900,270100,621000],"im":[75600,135700,600000,1564900],"tm":[125300,194400,935200,1999500],"ta":[16860,25170,120880,255900],"t":[16080,24930,120880,255900],"est":[2123,3291,15957,33781]},"5R":{"n":14731,"lm":[12500,19300,47200,61300],"im":[65900,90900,190200,291800],"tm":[86300,114700,235700,344400],"ta":[7350,10600,23000,33790],"t":[1710,5520,17990,29250],"est":[288,803,2423,3904]},"5V":{"n":4319,"lm":[1000,1000,22500,49500],"tm":[1000,1000,22500,49500],"ta":[100,100,2250,4950],"t":[100,100,2250,4950],"est":[13,13,297,653]},"6C":{"n":820,"lm":[50760,95300,252200,486470],"im":[114160,218600,624925,1090750],"tm":[214250,354325,865175,1472930],"ta":[27640,44660,111220,188086],"t":[26786,43768,111032,188086],"est":[3537,5777,14655,24825]},"6R":{"n":15813,"lm":[48600,76700,188300,286200],"im":[182100,243600,500000,763140],"tm":[253300,340800,684200,1016500],"ta":[21892,31740,66290,99406],"t":[17268,27600,62200,94668],"est":[2334,3697,8247,12539]},"6V":{"n":550,"lm":[18880,40625,135000,216000],"tm":[18880,40625,135000,216000],"ta":[1888,4062,13500,21600],"t":[1888,4062,13500,21600],"est":[249,536,1782,2851]},"7C":{"n":403,"lm":[34120,70500,223450,454320],"im":[90900,171450,483450,752720],"tm":[175040,275750,697150,1313280],"ta":[20676,35860,91140,167814],"t":[20624,34920,91140,167814],"est":[2729,4629,12030,22150]},"7R":{"n":10347,"lm":[18000,25000,121250,178920],"im":[108560,151300,340000,479400],"tm":[133800,188500,455400,638940],"ta":[10816,17215,44200,62104],"t":[6586,14660,40020,57944],"est":[923,1961,5340,7690]},"7V":{"n":911,"lm":[14400,18000,96500,159200],"tm":[14400,18000,96500,159200],"ta":[1440,1800,9650,15920],"t":[1440,1800,9650,15920],"est":[190,238,1274,2101]}};
+const OCCNAME={R:"homes",C:"commercial properties",V:"vacant lots"};
+function bandRate(r,key,val){ // cost scale vs same-type properties in the same district: green cheaper, yellow typical, red pricier
+  const ref=DIST_PCT[r.d+""+r.o], b=ref&&ref[key];
+  if(!b||r.s==="EX") return {c:"n",t:"No comparison available"};
+  const who=`${OCCNAME[r.o]} in District ${r.d}`;
+  if(val<b[1]) return {c:"g",t:`${val<b[0]?"Much lower":"Lower"} than most ${who}`};
+  if(val>b[2]) return {c:"r",t:`${val>b[3]?"Much higher":"Higher"} than most ${who}`};
+  return {c:"y",t:`About typical for ${who}`};
+}
+function rateAfterExemptions(r,key,val){
+  const rt=bandRate(r,key,val), relief=r.h>0||r.v>0||r.f>0||!!r.z;
+  if(relief&&rt.c==="g") return {c:"g",t:rt.t+", partly because of the exemptions or freeze on record"};
+  return rt;
+}
+function rateAssessed(r){
+  if(r.s==="EX") return {c:"g",t:"Fully exempt property"};
+  if(r.tm<=0) return {c:"n",t:"No market value on record"};
+  const pct=r.ta/r.tm;
+  if(r.o==="R"||r.o==="V"){
+    if(Math.abs(r.ta-r.tm*0.10)<=Math.max(10,r.tm*0.001)) return {c:"g",t:"Equals 10% of market value, the rate the law sets"};
+    if(r.z&&r.ta<r.tm*0.10) return {c:"y",t:"Below 10% because an assessment freeze is on record"};
+    return {c:"r",t:`Is ${(pct*100).toFixed(1)}% of market value, not the usual 10% — worth asking the Assessor`};
+  }
+  const std=r.lm*0.10+r.im*0.15;
+  if(Math.abs(r.ta-std)<=Math.max(10,std*0.01)) return {c:"g",t:"Matches the standard rates (land 10%, buildings 15%)"};
+  return {c:"y",t:"Differs from the standard 10%/15% rates, which is common for commercial and mixed-use property"};
+}
+function rateHomestead(r){
+  if(r.o!=="R") return {c:"n",t:"Homestead applies only to homes"};
+  if(r.h>=7500) return {c:"g",t:"Full homestead exemption on record; lowers the bill"};
+  if(r.h>0) return {c:"g",t:"Partial homestead on record (shared ownership or a low value); lowers the bill"};
+  return {c:"n",t:"None on record. If the owner lives here, the Assessor can explain how to apply"};
+}
+const rateOn=(v,yes)=>v>0?{c:"g",t:yes+"; lowers the bill"}:{c:"n",t:"None on record"};
+function cell(rt){return `<td class="r"><span class="dot ${rt.c}" aria-hidden="true"></span></td>`;}
+function rateLine(rt){return `<span class="rt">${esc(rt.t)}</span>`;}
+const listingUrlByAddr=new Map(); // filled when listings load: normalized address -> exact Zillow page
+function zillowUrl(r,typed){
+  for(const part of r.a.split(" | ")){ const u=listingUrlByAddr.get(normAddr(part.trim(),false)); if(u) return {u,exact:true}; }
+  let a=prettyAddr(r.a.split(" | ")[0].trim()).replace(/^0+\s+/,"").replace(/\bMartin L King\b/,"Martin Luther King Jr").replace(/\bOretha C Haley\b/,"Oretha Castle Haley");
+  if(typed&&/^\s*\d+[A-Za-z]?\s+(N|S|E|W|North|South|East|West)\.?\s/i.test(typed)) a=typed.trim().replace(/,?\s*New Orleans.*$/i,""); // keep the owner's N/S/E/W
+  const slug=(a+", New Orleans, LA").replace(/[^A-Za-z0-9, ]/g,"").replace(/\s+/g,"-");
+  return {u:"https://www.zillow.com/homes/"+slug+"_rb/",exact:false};
+}
+function renderParcel(r,status){
+  currentParcel=r;
+  const est=estTax(r);
+  const rows=[["Market value — land",money(r.lm),bandRate(r,"lm",r.lm)],
+   ["Market value — buildings",money(r.im),r.im>0?bandRate(r,"im",r.im):{c:"n",t:"No buildings on record"}],
+   ["Total market value",money(r.tm),bandRate(r,"tm",r.tm)],
+   ["Assessed value",money(r.ta),(()=>{ const band=bandRate(r,"ta",r.ta), rule=rateAssessed(r); return r.s==="EX"?rule:{c:band.c,t:band.t+". "+rule.t}; })()],
+   ["Homestead exemption","− "+money(r.h),rateHomestead(r)],
+   ["Veteran exemption","− "+money(r.v),rateOn(r.v,"Disabled veteran exemption on record")],
+   ["First responder exemption","− "+money(r.f),rateOn(r.f,"First responder exemption on record")],
+   ["Other exemption","− "+money(r.x),r.s==="EX"?{c:"g",t:"Fully exempt (government, religious or nonprofit)"}:rateOn(r.x,"Other exemption on record")],
+   ["Taxable assessed value",money(r.t),rateAfterExemptions(r,"t",r.t)],
+   ["Freeze on record",r.z?"Yes":"No",r.z?{c:"g",t:`Frozen, which keeps the bill from rising with value (freeze code ${r.z}; the roll doesn't say which type)`}:{c:"n",t:r.o==="R"?"No freeze — owners 65+, disabled or certain veterans may qualify":"Not applicable"}],
+   ["Estimated 2026 citywide + levee tax",money(est),rateAfterExemptions(r,"est",est)]];
+  currentRatings=rows.map(([k,,rt])=>`${k}: ${rt.t}`).join("; ");
+  const warn=status==="exact_no_directional"?`<p class="note">⚠️ The roll doesn't record N/S/E/W. Check the district below matches your side of town before relying on this.</p>`:
+              status==="building_only"?`<p class="note">⚠️ That unit number isn't on the roll; this is the building's record. Units may be billed separately or not at all.</p>`:
+              status==="fuzzy"?`<p class="note">⚠️ Closest match to what you typed — make sure this is your property.</p>`:"";
+  const z=zillowUrl(r,status==="exact_no_directional"?document.getElementById("la").value:"");
+  document.getElementById("lres").innerHTML=`${warn}<b>${esc(r.a)}</b> · tax bill ${esc(r.b)} · assessment district ${r.d}${r.d===5?" (West Bank)":""}
+   <div style="margin:6px 0 10px"><a class="zlink" href="${esc(z.u)}" target="_blank" rel="noopener">View this property on Zillow</a>
+   <div class="note">${z.exact?"Zillow listing page from the listings you loaded.":"Opens Zillow's search for this address. Zillow's details and estimates are separate from the Assessor's record."}</div></div>
+   <div class="legend" aria-label="Rating key"><span><span class="dot g"></span>Less expensive than most, or lowers the bill</span><span><span class="dot y"></span>About typical</span><span><span class="dot r"></span>Pricier than most</span><span><span class="dot n"></span>None or not applicable</span></div>
+   <table class="prop">${rows.map(([k,v,rt])=>`<tr>${cell(rt)}<td>${k}${rateLine(rt)}</td><td class="v">${v}</td></tr>`).join("")}</table>
+   <p class="note">Colors rank cost against ${OCCNAME[r.o]||"properties"} of the same type in District ${r.d}: green is below the 25th percentile, yellow between the 25th and 75th, red above the 75th (tax-year-2026 roll). Exemptions and a freeze show green because they lower the bill. Colors don't say whether a value is right or whether the owner qualifies for anything; only the Assessor decides that.</p>
+   <p class="note">Source: <a href="https://stax.latax.la.gov/" target="_blank" rel="noopener">Louisiana Tax Commission</a> certified tax-year-2026 roll; millage from <a href="${SOURCES.S2.u}" target="_blank" rel="noopener">City Treasury</a>. Estimate excludes special district millages and flat fees. Your actual bill: <a href="https://nola.gov/find-tax-bill/" target="_blank" rel="noopener">nola.gov/find-tax-bill</a>. To correct anything, call the Assessor at (504) 754-8811. Student prototype — not an official record.</p>`;
+  document.getElementById("lres").insertAdjacentHTML("beforeend",`<button type="button" class="pick" id="ldistbtn">Find homes for sale or rent in District ${r.d}</button>`);
+  document.getElementById("ldistbtn").onclick=()=>{ldist.value=String(r.d);document.getElementById("listings").scrollIntoView({behavior:"smooth"});};
+  addMsg("bot",fmt(`I found the record for **${r.a}**. You can now ask about it — for example, "Why is my taxable value lower than my assessed value?" or "Do I have a homestead exemption?"`)+sourcesHtml(["S36"]));
+}
+async function lookup(addr){
+  const box=document.getElementById("lres"); addr=addr.trim(); if(!addr)return;
+  box.textContent="Searching the roll…";
+  try{
+    const {status,recs}=await matchAddress(addr);
+    if(status==="none"){ box.innerHTML=`No record found for “${esc(addr)}”. Check the house number and street spelling, or search the Assessor's property search. The Assessor's office can help: (504) 754-8811.`; return; }
+    if(recs.length>1){ box.innerHTML=`<p>${recs.length} records share that address (units or several parcels). Pick yours:</p>`+recs.slice(0,25).map((r,i)=>`<button class="pick" data-i="${i}">${esc(r.a)} · bill ${esc(r.b)} · ${money(r.tm)}</button>`).join("")+(recs.length>25?`<p class="note">Showing 25 of ${recs.length}. Add your unit number to narrow it down.</p>`:"");
+      box.querySelectorAll(".pick").forEach(b=>b.onclick=()=>renderParcel(recs[+b.dataset.i],"exact")); return; }
+    renderParcel(recs[0],status);
+  }catch(e){ box.textContent="Property data couldn't load in this view. Try opening the page directly."; }
+}
+document.getElementById("lf").addEventListener("submit",e=>{e.preventDefault();acClose();lookup(document.getElementById("la").value);});
+
+// ---------- Address suggestions (type-ahead from the roll) ----------
+const SUF_LONG={ST:"St",AV:"Ave",BL:"Blvd",DR:"Dr",RD:"Rd",PL:"Pl",CT:"Ct",HW:"Hwy",LN:"Ln",PW:"Pkwy",CR:"Cir",WY:"Way",TR:"Ter",PZ:"Plz"};
+const OCCWORD={R:"home",C:"commercial",V:"vacant lot",X:"exempt",M:"mixed"};
+function prettyAddr(a){ // "1630 MARTIN L KING BL" -> "1630 Martin L King Blvd"
+  const t=a.trim().split(/\s+/); let suf=-1; t.forEach((w,i)=>{ if(i>0&&SUF_LONG[w]) suf=i; });
+  const out=t.map((w,i)=>{ if(i===suf) return SUF_LONG[w]; if(/^\d/.test(w)) return w; if(w.length<=2&&i!==1&&i>suf&&suf>0) return w;
+    return w.charAt(0)+w.slice(1).toLowerCase(); });
+  if(suf>0&&suf<t.length-1) out.splice(suf+1,0,"Unit");
+  return out.join(" ");
+}
+const acIndex={};
+async function acShard(k){ if(!acIndex[k]){ const recs=await loadShard(k); const rows=[];
+    for(const r of recs) for(const part of r.a.split(" | ")){ const a=part.trim(); if(!a) continue; rows.push({n:normAddr(a,false),a,r}); }
+    acIndex[k]=rows; } return acIndex[k]; }
+const la=document.getElementById("la"), acl=document.getElementById("acl");
+let acItems=[], acSel=-1, acTimer=null, acSeq=0;
+function acClose(){ acl.hidden=true; acl.innerHTML=""; acItems=[]; acSel=-1; la.setAttribute("aria-expanded","false"); la.removeAttribute("aria-activedescendant"); }
+function acMark(i){ acSel=i; [...acl.children].forEach((li,j)=>li.setAttribute("aria-selected",j===i?"true":"false"));
+  if(i>=0&&acl.children[i]){ la.setAttribute("aria-activedescendant",acl.children[i].id); acl.children[i].scrollIntoView({block:"nearest"}); } }
+function acPick(i){ const it=acItems[i]; if(!it) return; const typedDir=/^\s*\d+[A-Za-z]?\s+(N|S|E|W|NORTH|SOUTH|EAST|WEST)\.?\s/i.test(la.value);
+  la.value=prettyAddr(it.a); acClose(); renderParcel(it.r,typedDir&&!/^\d+[A-Z]?\s+[NSEW]\s/.test(it.a)?"exact_no_directional":"exact"); }
+async function acUpdate(){
+  const q=la.value, seq=++acSeq, n=normAddr(q,false);
+  if(n.replace(/\s/g,"").length<3||!/[A-Z]/.test(n)){ acClose(); return; }
+  let rows; try{ rows=await acShard(shardKey(n)); }catch(e){ acClose(); return; }
+  if(seq!==acSeq) return; // a newer keystroke won
+  const num=(n.match(/^(\d+[A-Z]?)\b/)||[])[1], street=num?n.slice(num.length).trim():n;
+  const qt=street.split(" ").filter(Boolean), hits=[];
+  for(const x of rows){
+    let score=-1;
+    if(x.n.startsWith(n)) score=x.n===n?0:1;
+    else if(!num||x.n.startsWith(num+" ")){ // every typed word must start a word of the address, in order
+      const ct=x.n.replace(/^\d+[A-Z]?\s+/,"").split(" "); let j=0, ok=qt.length>0;
+      for(const w of qt){ while(j<ct.length&&!ct[j].startsWith(w)) j++; if(j>=ct.length){ok=false;break;} j++; }
+      if(ok) score=num?2:3;
+    }
+    if(score>=0) hits.push([score,x]);
+    if(hits.length>4000) break;
+  }
+  hits.sort((p,q2)=>p[0]-q2[0]||p[1].n.length-q2[1].n.length||p[1].n.localeCompare(q2[1].n,undefined,{numeric:true}));
+  const seen=new Set(); acItems=[];
+  for(const [,x] of hits){ const key=x.r.b+"|"+x.a; if(seen.has(key)) continue; seen.add(key); acItems.push(x); if(acItems.length>=8) break; }
+  acl.innerHTML=acItems.length?acItems.map((x,i)=>`<li id="aco${i}" role="option" aria-selected="false" data-i="${i}"><span>${esc(prettyAddr(x.a))}</span><span class="m">${OCCWORD[x.r.o]||""} · District ${x.r.d}</span></li>`).join("")
+    :`<li class="empty" role="option" aria-disabled="true">No matching address on the roll. Check the house number and street.</li>`;
+  acl.hidden=false; la.setAttribute("aria-expanded","true"); acSel=-1;
+}
+la.addEventListener("input",()=>{ clearTimeout(acTimer); acTimer=setTimeout(acUpdate,120); });
+la.addEventListener("keydown",e=>{
+  if(acl.hidden||!acItems.length){ if(e.key==="Escape") acClose(); return; }
+  if(e.key==="ArrowDown"){ e.preventDefault(); acMark((acSel+1)%acItems.length); }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); acMark(acSel<=0?acItems.length-1:acSel-1); }
+  else if(e.key==="Enter"&&acSel>=0){ e.preventDefault(); acPick(acSel); }
+  else if(e.key==="Escape"){ acClose(); }
+});
+acl.addEventListener("mousedown",e=>{ const li=e.target.closest("li[data-i]"); if(li){ e.preventDefault(); acPick(+li.dataset.i); } });
+la.addEventListener("blur",()=>setTimeout(acClose,150));
+
+// ---------- Listings by district (Zillow connector) ----------
+// ZIPs per district: ZIPs where >=10% of homestead parcels (mailing ZIP = property ZIP) fall in that district, from the TY2026 roll.
+const DISTRICT_ZIPS={1:["70113","70119","70130"],2:["70112","70116","70119","70124"],3:["70112","70116","70117","70119","70122","70126","70127","70128","70129"],
+  4:["70113","70115","70130"],5:["70114","70131"],6:["70115","70118","70125"],7:["70118","70124","70125"]};
+let listingMode="sale", listingSummary=null, mcpNs=null;
+(async()=>{ try{ mcpNs=await window.claude?.use?.("mcp"); }catch(e){ mcpNs=null; } })();
+const ldist=document.getElementById("ldist");
+for(const d of [1,2,3,4,5,6,7]) ldist.insertAdjacentHTML("beforeend",`<option value="${d}">District ${d}${d===5?" (West Bank)":""} — ZIPs ${DISTRICT_ZIPS[d].join(", ")}</option>`);
+function setMode(m){listingMode=m;document.getElementById("lsale").classList.toggle("on",m==="sale");document.getElementById("lrent").classList.toggle("on",m==="rent");}
+document.getElementById("lsale").onclick=()=>setMode("sale"); document.getElementById("lrent").onclick=()=>setMode("rent");
+function zillowPayload(res){ // payload may be the summary line; find the JSON block with results
+  if(res&&res.payload&&typeof res.payload==="object"&&res.payload.results) return res.payload;
+  for(const b of (res&&res.content)||[]){ if(b.type==="text"){ try{const j=JSON.parse(b.text); if(j&&j.results) return j;}catch(e){} } }
+  return {results:[],resultCounts:{}};
+}
+function normListing(x){
+  const r=x.result||{}, s=r.summary||r, fa=s.formattedAddress||{}, pr=(s.price||{}).filteredPrice;
+  const isGroup=x.type==="group";
+  const lo=typeof pr==="number"?pr:(pr&&pr.min)||0, hi=typeof pr==="number"?pr:(pr&&pr.max)||lo;
+  const rng=v=>v==null?null:(typeof v==="number"?v:(v.min===v.max?v.min:(v.min!=null?v.min+"–"+v.max:null)));
+  return {addr:fa.line1||"",zip:fa.postalCode||"",lo,hi,isGroup,units:isGroup?((r.groupingInfo||{}).matchingPropertyCount||0):1,
+    title:s.title||"",type:s.homeType||(isGroup?"apartment building":""),beds:rng(s.bedroomCount),baths:rng(s.bathroomCount),sqft:rng(s.livingAreaSquareFeet),url:r.homeDetailsPageUrl||""};
+}
+const ERRCOPY={server_not_connected:"Add Zillow in claude.ai Settings → Connectors, then try again.",needs_reauth:"Reconnect Zillow in claude.ai Settings → Connectors, then try again.",
+  not_in_manifest:"Zillow is turned off for this page. You can allow it from the page's connector settings in claude.ai.",blocked_by_policy:"Your organization blocks this Zillow tool.",
+  selection_required:"You have more than one Zillow connector — choose one when claude.ai asks, then try again.",approval_required:"Zillow needs your approval for this page. Click “Show listings” again and allow it.",
+  not_granted:"Listings can't load in this view. Open the page on claude.ai with Zillow connected.",capability_disabled:"Listings can't load in this view. Open the page on claude.ai with Zillow connected."};
+async function zillowSearch(zip,mode){
+  const req={request:{propertySearchRegionFiltersRequest:{propertySearchRegions:[{name:zip+", LA",regionDisplayName:zip}]}}};
+  if(mode==="rent") req.request.propertyFiltersRequest={homeStatuses:["forRent"]};
+  const opts={cache:{staleTime:3600000,gcTime:3600000}};
+  try{ return await mcpNs.callTool("Zillow","zillow_property_search",req,opts); }
+  catch(e){ if(e&&e.retryable){ await new Promise(r=>setTimeout(r,(e.retryAfterMs||1500)+Math.random()*800)); return await mcpNs.callTool("Zillow","zillow_property_search",req,opts); } throw e; }
+}
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+// ZIPs where >=95% of homestead parcels are in one district (from the roll)
+const ZIP_ONE={"70114":5,"70131":5,"70117":3,"70122":3,"70126":3,"70127":3,"70128":3,"70129":3};
+async function districtOf(addr,zip){
+  const one=async a=>{ try{ const m=await matchAddress(a); if(m.status==="none")return null; const ds=[...new Set(m.recs.map(r=>r.d))];
+      return ds.length===1?{d:ds[0],rec:m.recs.length===1&&m.status!=="fuzzy"?m.recs[0]:null}:null; }catch(e){return null;} };
+  let a=String(addr||"").replace(/\s*#\s*\S+$/,"").replace(/\s+(APT|UNIT|STE|SUITE)\s+\S+$/i,"").trim();
+  let r=await one(addr)||await one(a); if(r) return {...r,how:"address"};
+  const rg=a.match(/^(\d+)-(\d+)\s+(.*)$/);           // "326-332 De Armas St", "3623-25 Livingston St"
+  if(rg){ const n1=rg[1], n2=rg[2].length<n1.length?n1.slice(0,n1.length-rg[2].length)+rg[2]:rg[2];
+    for(const n of [n1,n2]){ r=await one(n+" "+rg[3]); if(r) return {...r,rec:null,how:"address range"}; } }
+  const nm=a.match(/^(\d+)\s+(.*)$/);                 // neighbouring house numbers on the same street (district only)
+  if(nm){ for(const k of [2,-2,1,-1,4,-4]){ const n=+nm[1]+k; if(n<=0)continue; r=await one(n+" "+nm[2]); if(r) return {d:r.d,rec:null,how:"neighbouring parcel"}; } }
+  if(ZIP_ONE[zip]) return {d:ZIP_ONE[zip],rec:null,how:"ZIP"};
+  return {d:null};
+}
+async function showListings(){
+  const d=+ldist.value, mode=listingMode, out=document.getElementById("lout"), btn=document.getElementById("lgo");
+  if(!mcpNs){ out.innerHTML=`<p class="note">Listings need the Zillow connector, which works when this page is open on claude.ai by someone who has Zillow connected. Everything else on this page still works.</p>`; return; }
+  btn.disabled=true; const zips=DISTRICT_ZIPS[d]; let total=0, fetched=0; const all=new Map(), failed=[];
+  out.innerHTML=`<p class="note">Searching Zillow in ${zips.length} ZIP code${zips.length>1?"s":""}…</p>`;
+  for(const zip of zips){
+    try{ const p=zillowPayload(await zillowSearch(zip,mode)); total+=(p.resultCounts||{}).totalMatchingCount||0;
+      for(const x of p.results||[]){ const l=normListing(x); fetched++; if(l.addr&&l.url&&!all.has(l.url)) all.set(l.url,l); } }
+    catch(e){ const code=(e&&e.code)||"upstream_error";
+      if(ERRCOPY[code]){ out.innerHTML=`<p class="note">${esc(ERRCOPY[code])}</p>`; btn.disabled=false; return; }
+      failed.push(zip+(code==="tool_error"&&e.message?` (${esc(String(e.message).slice(0,80))})`:"")); }
+    out.innerHTML=`<p class="note">Searching Zillow… ${all.size} listings so far.</p>`;
+  }
+  const inD=[], other=[], unplaced=[];
+  for(const l of all.values()){ const {d:ld,rec,how}=await districtOf(l.addr,l.zip); l.rec=rec; l.how=how; if(how==="address") listingUrlByAddr.set(normAddr(l.addr,false),l.url); if(ld===d) inD.push(l); else if(ld) other.push(l); else unplaced.push(l); }
+  inD.sort((a,b)=>a.lo-b.lo);
+  const prices=inD.filter(l=>!l.isGroup&&l.lo>0).map(l=>l.lo);
+  const ratios=mode==="sale"?inD.filter(l=>!l.isGroup&&l.lo>0&&l.rec&&l.rec.tm>0&&l.rec.o==="R").map(l=>l.lo/l.rec.tm):[];
+  const groups=inD.filter(l=>l.isGroup);
+  listingSummary={d,mode,count:inD.length,median:median(prices),ratio:median(ratios),nratio:ratios.length,groups:groups.length,zips,total,when:new Date().toLocaleDateString("en-US")};
+  const fmtP=l=>l.isGroup?`${money(l.lo)}–${money(l.hi)}/mo · ${l.units} units`:(mode==="rent"?money(l.lo)+"/mo":money(l.lo));
+  const det=l=>[l.beds!=null?l.beds+" bd":"",l.baths!=null?l.baths+" ba":"",l.sqft?Number(l.sqft)?Number(l.sqft).toLocaleString()+" sq ft":l.sqft+" sq ft":"",l.type?String(l.type).replace(/([A-Z])/g," $1").toLowerCase():""].filter(Boolean).join(" · ");
+  const row=l=>`<div class="li"><span class="p">${fmtP(l)}</span> — ${esc(l.addr)}${l.title&&l.isGroup?" ("+esc(l.title)+")":""}<br><span class="note">${esc(det(l))}${mode==="sale"&&l.rec&&l.rec.tm>0?` · Assessor market value (Jan. 2023): ${money(l.rec.tm)}`:""} · <a href="${esc(l.url)}" target="_blank" rel="noopener">View on Zillow</a></span></div>`;
+  let shown=30;
+  const render=()=>{ out.innerHTML=`<div class="lsum">
+      <div><b>${inD.length}</b>${mode==="sale"?"homes for sale":"rentals"} placed in District ${d}</div>
+      <div><b>${listingSummary.median?money(listingSummary.median)+(mode==="rent"?"/mo":""):"—"}</b>median ${mode==="sale"?"asking price":"rent (single listings)"}</div>
+      ${mode==="sale"?`<div><b>${listingSummary.ratio?listingSummary.ratio.toFixed(2)+"×":"—"}</b>median asking price ÷ Assessor market value (${ratios.length} homes)</div>`:`<div><b>${groups.length}</b>apartment buildings (shown as rent ranges)</div>`}
+    </div>
+    <p class="note">Zillow had ${total.toLocaleString()} matching listings across these ZIPs; it returns up to 100 per ZIP, so busy ZIPs are sampled. Of ${all.size} listings fetched, ${inD.length} were placed in District ${d} (${inD.filter(l=>l.how==='address').length} by exact address, the rest by an address range, a neighbouring parcel on the same street, or a ZIP that lies entirely in one district), ${other.length} belong to another district, and ${unplaced.length} couldn't be placed (e.g. undisclosed addresses).${failed.length?" No results for: "+failed.join(", ")+".":""}${mode==="sale"?" Assessor values reflect Jan. 1, 2023 and aren't a judgment of any asking price.":""}</p>
+    ${inD.slice(0,shown).map(row).join("")}
+    ${inD.length>shown?`<button type="button" class="pick" id="lmore">Show ${Math.min(30,inD.length-shown)} more</button>`:""}
+    <p class="note">Listings from Zillow, ${listingSummary.when}. Student prototype — not affiliated with Zillow or the Assessor.</p>`;
+    const mb=document.getElementById("lmore"); if(mb) mb.onclick=()=>{shown+=30;render();}; };
+  render(); btn.disabled=false;
+}
+document.getElementById("lgo").onclick=showListings;
+function listingFacts(){ const s=listingSummary; if(!s) return "";
+  return `Zillow listings shown on ${s.when} for assessment district ${s.d} (${s.mode==="sale"?"for sale":"for rent"}; searched ZIPs ${s.zips.join(", ")}; up to 100 per ZIP): ${s.count} listings matched to district ${s.d} parcels; median ${s.mode==="sale"?"asking price":"monthly rent of single listings"} ${s.median?money(s.median):"not available"}${s.mode==="sale"&&s.ratio?`; median asking price divided by the Assessor's Jan. 2023 market value: ${s.ratio.toFixed(2)} (${s.nratio} homes)`:""}. These are live listings, not assessments.`; }
+
+// UI wiring
+const chips=document.getElementById("chips");
+STARTERS.forEach(s=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=s;b.onclick=()=>ask(s);chips.appendChild(b);});
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();ask(q.value);});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask(q.value);}});
+document.getElementById("allsources").innerHTML = Object.values(SOURCES).map(s=>`<li><a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join("");
+addMsg("bot", fmt("Hi — I'm the NOLA Assessment Navigator, a **student prototype**, not an official government tool. I can explain how New Orleans property values are set, how your tax bill is figured, exemptions like homestead, the coming reassessment, and how to appeal. I give general information only, not legal or tax advice, and I'll show my sources with every answer.")+`<div class="contact">${esc(CONTACT)}</div>`);
+</script>
+</body>
+</html>

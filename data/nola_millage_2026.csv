@@ -1,0 +1,72 @@
+year,category,taxing_body,mills_or_fee,homestead_applies
+2026,Citywide,City Alimony,12.23,yes
+2026,Citywide,Act 443 of 2005 - Unrestricted - LA R.S. 47:1925.8,1.05,yes
+2026,Citywide,Fire & Police,3.75,yes
+2026,Citywide,Fire & Police,1.87,yes
+2026,Citywide,Public Library,2.27,yes
+2026,Citywide,Public Library,2.05,yes
+2026,Citywide,Board of Liquidation - City Debt,14.50,yes
+2026,Citywide,Drainage,4.14,yes
+2026,Citywide,Drainage,3.92,yes
+2026,Citywide,Drainage,6.20,yes
+2026,Citywide,Audubon Commission,1.71,yes
+2026,Citywide,New Orleans Recreation Development Commission,1.71,yes
+2026,Citywide,New Orleans Department of Parks & Parkways,1.59,yes
+2026,Citywide,City Park Improvement Association,0.54,yes
+2026,Citywide,Early Childhood Care & Education,4.39,yes
+2026,Citywide,Orleans Parish School Board (separate resolution),45.31,yes
+2026,Citywide,Orleans Law Enforcement District (separate resolution),2.46,yes
+2026,Citywide,Police - WITHOUT applying homestead exemption,4.67,no
+2026,Citywide,Fire - WITHOUT applying homestead exemption,4.62,no
+2026,Citywide,Fire - WITHOUT applying homestead exemption,2.22,no
+2026,Citywide Total,TOTAL - CITYWIDE,121.20,mixed
+2026,Special Millage,Orleans Levee District (SE La Flood Prot Auth - East),10.79,yes
+2026,Special Millage,Algiers Levee District (SE La Flood Prot Auth - West),10.81,yes
+2026,Special Millage,Downtown Development District,13.73,yes
+2026,Special Millage,Garden District Security District,7.13,yes
+2026,Special Millage,Touro Bouligny,7.10,yes
+2026,Flat Fee,Lakeview Crime Prevention District,$150.00,n/a
+2026,Flat Fee,Spring Lake Subdivision Improvement District,$200.00,n/a
+2026,Flat Fee,Lake Terrace Crime Prevention District,$350.00,n/a
+2026,Flat Fee,Lake Terrace Crime Prevention District (Short-Term Rental),"$1,750.00",n/a
+2026,Flat Fee,Lake Terrace Crime Prevention District (3+ family units),$0.00,n/a
+2026,Flat Fee,Lake Forest Estates Improvement District,$485.00,n/a
+2026,Flat Fee,Broadmoor Neighborhood Improvement District,$100.00,n/a
+2026,Flat Fee,Upper Hurstville Security District,$475.00,n/a
+2026,Flat Fee,Lakewood Crime Prevention & Improvement District,$450.00,n/a
+2026,Flat Fee,Lakeshore Crime Prevention District,$420.00,n/a
+2026,Flat Fee,Kenilworth Improvement District,$225.00,n/a
+2026,Flat Fee,Lake Oaks Subdivision Improvement District,$400.00,n/a
+2026,Flat Fee,Hurstville Security and Neighborhood ID,$605.00,n/a
+2026,Flat Fee,Lake Bullard Neighborhood Improvement Dist.,$350.00,n/a
+2026,Flat Fee,Upper Audubon Security District,$700.00,n/a
+2026,Flat Fee,Seabrook Neighborhood Improvement & Security District,$200.00,n/a
+2026,Flat Fee,Seabrook NI&S District - over 65 or 3 yr military service,$100.00,n/a
+2026,Flat Fee,"Mid-City Security District (residential 1-4 family, condo, townhouse)",$195.00,n/a
+2026,Flat Fee,Mid-City Security District (5-9 rental units),$600.00,n/a
+2026,Flat Fee,Mid-City Security District (10-19 rental units),"$1,000.00",n/a
+2026,Flat Fee,Mid-City Security District (20-39 rental units),"$2,000.00",n/a
+2026,Flat Fee,Mid-City Security District (40+ rental units),"$4,000.00",n/a
+2026,Flat Fee,Mid-City Security District (residential; SAL),$150.00,n/a
+2026,Flat Fee,Mid-City Security District (commercial),$500.00,n/a
+2026,Flat Fee,Audubon Area Security District,$550.00,n/a
+2026,Flat Fee,Lakewood East Security and Neighborhood Imp. Dist.,$300.00,n/a
+2026,Flat Fee,Lake Willow Subdivision Improvement District,$300.00,n/a
+2026,Flat Fee,Lake Vista Crime Prevention District,$0.00,n/a
+2026,Flat Fee,University Neighborhood Security & Improvement District,$950.00,n/a
+2026,Flat Fee,Delachaise NS&I District - 1 residential unit,$350.00,n/a
+2026,Flat Fee,Delachaise - 2-4 residential units,$400.00,n/a
+2026,Flat Fee,Delachaise - over 4 residential units,"$1,000.00",n/a
+2026,Flat Fee,Delachaise - zoned commercial,$500.00,n/a
+2026,Flat Fee,North Kenilworth Improvement and Security Dist.,$300.00,n/a
+2026,Flat Fee,Eastover Neighborhood Improvement & Security District,"$2,152.00",n/a
+2026,Flat Fee,Eastover NI&S District (if 2 lots),"$3,012.80",n/a
+2026,Flat Fee,Eastover NI&S District (if 2+ lots),"$3,443.20",n/a
+2026,Flat Fee,Lake Barrington Subdivision Improvement Dist.,$350.00,n/a
+2026,Flat Fee,Huntington Park Subdivision Improvement District,$350.00,n/a
+2026,Flat Fee,Kingswood Subdivision Improvement District,$240.00,n/a
+2026,Flat Fee,Tamaron Subdivision Improvement District,$220.00,n/a
+2026,Flat Fee,Lake Carmel Subdivision Improvement District,$250.00,n/a
+2026,Flat Fee,McKendall Estates Neighborhood Improvement District,$300.00,n/a
+2026,Flat Fee,Twinbrook Security District,$520.00,n/a
+2026,Flat Fee,Tall Timbers Owners' Association,$0.00,n/a
