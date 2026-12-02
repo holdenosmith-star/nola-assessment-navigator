@@ -2,7 +2,7 @@
 
 A student prototype that helps New Orleans property owners understand their property assessment, the exemptions they can claim, and how to appeal. It is **not** an official tool of the Orleans Parish Assessor, the City of New Orleans or the Louisiana Tax Commission. It gives general information, not legal or tax advice.
 
-**Live site:** https://YOUR-USERNAME.github.io/nola-assessment-navigator/ (after GitHub Pages is turned on)
+**Live site:** https://holdenosmith-star.github.io/nola-assessment-navigator/
 
 ## What's on the site
 
