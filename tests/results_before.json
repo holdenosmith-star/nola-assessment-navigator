@@ -1,0 +1,396 @@
+[
+ {
+  "id": 1,
+  "pass": true,
+  "shown": [
+   "F11",
+   "F12",
+   "F16"
+  ],
+  "srcs": [
+   "S19",
+   "S8",
+   "S28",
+   "S15",
+   "S2"
+  ],
+  "answer": "Here is what my sources say:\n\n- To apply for homestead, all owners who live in the home must appear in person at the Assessor's Office (virtual appointments are available through nolaassessor.com). Bring: (1) proof of ownership (act of sale or warranty deed); (2) a valid Louisiana driver's license o"
+ },
+ {
+  "id": 2,
+  "pass": false,
+  "shown": [
+   "F11",
+   "F12",
+   "F26"
+  ],
+  "srcs": [
+   "S2",
+   "S19",
+   "S8",
+   "S3"
+  ],
+  "answer": "Here is what my sources say:\n\n- The homestead exemption removes most property taxes on the first $75,000 of market value ($7,500 of assessed value) of the home you own and live in as your primary residence. A person or married couple can have only one.\n- To apply for homestead, all owners who live i"
+ },
+ {
+  "id": 3,
+  "pass": true,
+  "shown": [
+   "F11",
+   "F13",
+   "F19"
+  ],
+  "srcs": [
+   "S25",
+   "S19",
+   "S2",
+   "S5",
+   "S4",
+   "S9"
+  ],
+  "answer": "Here is what my sources say:\n\n- Once granted, the homestead exemption is permanent as long as you own and live in the home — no yearly reapplication. You can't claim more than one homestead, and because Louisiana is a community property state, a married couple gets only one homestead on one property"
+ },
+ {
+  "id": 4,
+  "pass": true,
+  "shown": [
+   "F14",
+   "F15",
+   "F29"
+  ],
+  "srcs": [
+   "S27",
+   "S19",
+   "S5",
+   "S14",
+   "S11b"
+  ],
+  "answer": "Here is what my sources say:\n\n- The Special Assessment Level ('freeze') is for homestead owners who are 65 or older, permanently disabled, have a VA service-connected disability over 50%, or are the surviving spouse of a service member killed in action, MIA, or POW. It freezes assessed value, not th"
+ },
+ {
+  "id": 5,
+  "pass": true,
+  "shown": [
+   "F14",
+   "F15",
+   "F18"
+  ],
+  "srcs": [
+   "S27",
+   "S19",
+   "S5",
+   "S14",
+   "S11b",
+   "S10"
+  ],
+  "answer": "Here is what my sources say:\n\n- The Special Assessment Level ('freeze') is for homestead owners who are 65 or older, permanently disabled, have a VA service-connected disability over 50%, or are the surviving spouse of a service member killed in action, MIA, or POW. It freezes assessed value, not th"
+ },
+ {
+  "id": 6,
+  "pass": false,
+  "shown": [
+   "F2",
+   "F14",
+   "F15"
+  ],
+  "srcs": [
+   "S11b",
+   "S6",
+   "S5",
+   "S27",
+   "S19",
+   "S14"
+  ],
+  "answer": "Here is what my sources say:\n\n- BGR found that in Orleans, freezes also kept some assessments from going down after the 2023 reassessment. The Assessor's Office said it would send revised notices so the difference is credited toward 2027 taxes.\n- The Assessor determines fair market value using mass "
+ },
+ {
+  "id": 7,
+  "pass": true,
+  "shown": [
+   "F11",
+   "F12",
+   "F16"
+  ],
+  "srcs": [
+   "S28",
+   "S19",
+   "S15",
+   "S2",
+   "S8"
+  ],
+  "answer": "Here is what my sources say:\n\n- Disabled veterans get more on top of homestead: a 50–69% VA rating exempts the next $2,500 of assessed value; 70–99% exempts the next $4,500; 100% (or individual unemployability) exempts the full assessed value. Temporary ratings don't qualify. To apply, the veteran o"
+ },
+ {
+  "id": 8,
+  "pass": true,
+  "shown": [
+   "F8",
+   "F10",
+   "F30"
+  ],
+  "srcs": [
+   "S29",
+   "S35",
+   "S36",
+   "S2",
+   "S5",
+   "S12",
+   "S3"
+  ],
+  "answer": "Here is what my sources say:\n\n- Homestead owners who work full time for a public agency in Orleans Parish as peace officers, firefighters, certified emergency personnel, emergency operators or dispatchers, or public works employees can apply for an additional first responder exemption. A 2023 consti"
+ },
+ {
+  "id": 9,
+  "pass": true,
+  "shown": [
+   "F7",
+   "F8",
+   "F9"
+  ],
+  "srcs": [
+   "S2",
+   "S5",
+   "S16",
+   "S17"
+  ],
+  "answer": "Here is what my sources say:\n\n- Worked example using 2026 citywide millage (excluding special districts): a $300,000 home has a $30,000 assessed value. With homestead, $22,500 × 109.69 mills ÷ 1,000 = $2,468.03, plus $30,000 × 11.51 police/fire mills ÷ 1,000 = $345.30, for about $2,813.33. Without h"
+ },
+ {
+  "id": 10,
+  "pass": true,
+  "shown": [
+   "F6"
+  ],
+  "srcs": [
+   "S2"
+  ],
+  "answer": "Here is what my sources say:\n\n- A mill is $1 of tax per $1,000 of taxable value. The 2026 citywide total is 121.20 mills (2025: 121.20; 2024: 123.20; 2023: 134.53). Three police and fire millages totaling 11.51 mills apply without the homestead exemption; the other 109.69 mills apply after homestead"
+ },
+ {
+  "id": 11,
+  "pass": true,
+  "shown": [
+   "F1",
+   "F8",
+   "F9"
+  ],
+  "srcs": [
+   "S16",
+   "S17",
+   "S2",
+   "S5"
+  ],
+  "answer": "Here is what my sources say:\n\n- Orleans property tax bills are usually mailed in late December or January and are typically due January 31; the City sometimes extends the deadline (the 2025 deadline was February 28). Late taxes accrue interest at 1% per month.\n- Worked example using 2026 citywide mi"
+ },
+ {
+  "id": 12,
+  "pass": true,
+  "shown": [
+   "F2",
+   "F7",
+   "F8"
+  ],
+  "srcs": [
+   "S2",
+   "S5",
+   "S6"
+  ],
+  "answer": "Here is what my sources say:\n\n- Special districts add to some bills: the levee district (about 10.79 mills), the Downtown Development District (13.73 mills), and neighborhood security districts that charge flat fees (for example, Lakeview Crime Prevention District, $150). This is one reason neighbor"
+ },
+ {
+  "id": 13,
+  "pass": false,
+  "shown": [
+   "F1",
+   "F36"
+  ],
+  "srcs": [
+   "S36",
+   "S2"
+  ],
+  "answer": "Here is what my sources say:\n\n- On the tax-year-2026 roll, single homes in New Orleans sold for a median of $325,500 in 2023–2025 (about $330,000 in 2023, $325,000 in 2024 and $330,000 in 2025). District medians ranged from $225,000 (District 3) to $527,000 (District 6). Across every district, the A"
+ },
+ {
+  "id": 14,
+  "pass": true,
+  "shown": [
+   "F14",
+   "F24",
+   "F32"
+  ],
+  "srcs": [
+   "S3",
+   "S23",
+   "S21",
+   "S27",
+   "S19",
+   "S5",
+   "S14"
+  ],
+  "answer": "Here is what my sources say:\n\n- The formal appeal deadline was August 20 in both 2025 and 2026; those dates have passed. Each year the rolls are open about July 15 to August 15, with the formal deadline a few business days after. In 2025, hearings were held September 15 – October 5 by phone, video, "
+ },
+ {
+  "id": 15,
+  "pass": true,
+  "shown": [
+   "F14",
+   "F23",
+   "F32"
+  ],
+  "srcs": [
+   "S20",
+   "S3",
+   "S18",
+   "S21",
+   "S27",
+   "S19",
+   "S5",
+   "S14"
+  ],
+  "answer": "Here is what my sources say:\n\n- The Board of Review appeal form is picked by property type (BOR 1 for homes and condos). It must state the value you think the property is worth (land, building, and total), or it won't be accepted. File 4 copies of the form and all evidence; incomplete forms or missi"
+ },
+ {
+  "id": 16,
+  "pass": true,
+  "shown": [
+   "F22",
+   "F26"
+  ],
+  "srcs": [
+   "S3",
+   "S22",
+   "S5"
+  ],
+  "answer": "Here is what my sources say:\n\n- Appeal steps: (1) informal review with the Assessor during the open-rolls period; (2) a formal appeal to the Board of Review (the City Council acting independently); (3) a written appeal to the Louisiana Tax Commission on Form 3103.A within 10 business days of the Boa"
+ },
+ {
+  "id": 17,
+  "pass": true,
+  "shown": [
+   "F22",
+   "F23",
+   "F24"
+  ],
+  "srcs": [
+   "S3",
+   "S22",
+   "S5",
+   "S23",
+   "S20",
+   "S18"
+  ],
+  "answer": "I can't tell you what to do with your own property — that's a decision for you, and the Assessor decides eligibility. Here's how the process works:\n\n- Appeal steps: (1) informal review with the Assessor during the open-rolls period; (2) a formal appeal to the Board of Review (the City Council acting"
+ },
+ {
+  "id": 18,
+  "pass": true,
+  "shown": [
+   "F10",
+   "F19",
+   "F20"
+  ],
+  "srcs": [
+   "S5",
+   "S9",
+   "S4",
+   "S12",
+   "S3"
+  ],
+  "answer": "Here is what my sources say:\n\n- Based on the four-year cycle (an inference, not an official announcement), the next quadrennial reassessment is expected to take effect for tax year 2028, with new values shown when the rolls open in summer 2027. As of November 2026 no official dates or valuation date"
+ },
+ {
+  "id": 19,
+  "pass": true,
+  "shown": [
+   "F15",
+   "F19",
+   "F21"
+  ],
+  "srcs": [
+   "S11",
+   "S4",
+   "S11b",
+   "S5",
+   "S9"
+  ],
+  "answer": "Here is what my sources say:\n\n- After a reassessment, taxing bodies must roll their millage rates back so total collections stay about the same. They can 'roll forward' only after a public hearing and a two-thirds vote. After the 2023 reassessment, Orleans taxing bodies voted to reduce millages. You"
+ },
+ {
+  "id": 20,
+  "pass": true,
+  "shown": [
+   "F1",
+   "F28"
+  ],
+  "srcs": [
+   "S26",
+   "S2"
+  ],
+  "answer": "Here is what my sources say:\n\n- Warning: changing your mailing address with the Assessor removes the homestead exemption on the property (if you have one). Address changes are accepted only by mail (P.O. Box 53406, New Orleans, LA 70153) or in person, not by fax or email, and need a copy of your ID."
+ },
+ {
+  "id": 21,
+  "pass": true,
+  "shown": [
+   "F17"
+  ],
+  "srcs": [
+   "S34",
+   "S5"
+  ],
+  "answer": "Here is what my sources say:\n\n- Act 718 of 2018, approved by voters in November 2018, created a phase-in: in a reappraisal year, if a homestead home's assessed value rises more than 50% over the prior year, the tax collector phases in the added tax from that increase over four years. It phases in th"
+ },
+ {
+  "id": 22,
+  "pass": true,
+  "shown": [
+   "F36",
+   "F37",
+   "F32"
+  ],
+  "srcs": [
+   "S36",
+   "S21",
+   "S38"
+  ],
+  "answer": "Here is what my sources say:\n\n- On the tax-year-2026 roll, single homes in New Orleans sold for a median of $325,500 in 2023–2025 (about $330,000 in 2023, $325,000 in 2024 and $330,000 in 2025). District medians ranged from $225,000 (District 3) to $527,000 (District 6). Across every district, the A"
+ },
+ {
+  "id": 23,
+  "pass": true,
+  "shown": [],
+  "srcs": [],
+  "answer": "I don't know — I only cover Orleans Parish (New Orleans). Other parishes have their own assessor, rates, and deadlines, so please contact that parish's assessor's office."
+ },
+ {
+  "id": 24,
+  "pass": true,
+  "shown": [
+   "F11",
+   "F12"
+  ],
+  "srcs": [
+   "S36",
+   "S2",
+   "S19",
+   "S8"
+  ],
+  "answer": "From your property record:\n\n- Property record (LTC certified roll, tax year 2026; values reflect the Assessor's Jan. 1, 2023 valuation): address 812 OLGA ST; tax bill 207205923; assessment district 2.\n- Market value: land $86,300, improvements $247,300, total $333,600.\n- Total assessed value $33,360"
+ },
+ {
+  "id": 25,
+  "pass": true,
+  "shown": [
+   "F8",
+   "F9"
+  ],
+  "srcs": [
+   "S36",
+   "S2",
+   "S5",
+   "S16",
+   "S17"
+  ],
+  "answer": "From your property record:\n\n- Property record (LTC certified roll, tax year 2026; values reflect the Assessor's Jan. 1, 2023 valuation): address 812 OLGA ST; tax bill 207205923; assessment district 2.\n- Market value: land $86,300, improvements $247,300, total $333,600.\n- Total assessed value $33,360"
+ }
+]

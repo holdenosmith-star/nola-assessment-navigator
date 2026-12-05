@@ -21,7 +21,7 @@
 | 2 | **My property** | Owner enters an address or parcel; the tool shows that parcel's market value, assessed value, exemptions on file, and an estimated bill, and explains each line. | Assessor property search [S24] (search by owner name, location address or range such as 1200-1299 Main, tax bill number, exempt property by exemption type, or business personal property; also has Map, Supplemental Tax Roll Search, and a **Tax Estimator**) and City tax bills (nola.gov/find-tax-bill [S16]). Read-only. Never store addresses beyond the session. Search by owner name is available on the site, but Layer 2 should use address or tax bill number only. |
 | 3 | **Market context** | How this parcel compares: neighborhood value changes, citywide reassessment trends, how many similar homes appealed. | Aggregate reports only: Louisiana Legislative Auditor reappraisal reports [S6], BGR analysis [S11], Board of Review results [S3]. |
 
-**Status today (Nov. 15, 2026):** Layer 1 is live. A first version of Layer 2 is live: address lookup against the LTC tax-year-2026 roll (see §7). Layer 3 is not built; the EDA in §7 is its starting point.
+**Status today (Dec. 4, 2026, final prototype):** all three layers are live at https://holdenosmith-star.github.io/nola-assessment-navigator/. Layer 1: sourced Q&A (§3, §5). Layer 2: address lookup against the LTC tax-year-2026 roll with ratings, type-ahead and a Zillow link (§7, §9–§11). Layer 3: a district comparison table and a market note on each property card, from roll sales and Zillow counts (§12). The final 25-question test set is in §13.
 
 ---
 
@@ -283,6 +283,8 @@ Each topic: main points → source → the questions owners ask most (these are 
 | S34 | Louisiana Legislature — SB 164 (2018), Act 718: enrolled text and résumé digest | https://legis.la.gov/Legis/BillInfo.aspx?i=233509 |
 | S35 | Ballotpedia — Louisiana Amendment 3 (2023), Property Tax Exemptions for First Responders; Legislative Fiscal Office note on SB 127 | https://ballotpedia.org/Louisiana_Property_Tax_Exemptions_for_First_Responders_Amendment_(2023) ; https://legis.la.gov/Legis/ViewDocument.aspx?d=1320129 |
 | S36 | Louisiana Tax Commission — certified Orleans Parish tax roll, tax year 2026 (7 district files) | https://stax.latax.la.gov/TaxRollsFolder/2025/ORLEANSDISTRICT[1-7]_2026_TAXROLL.zip |
+| S37 | Zillow listings loaded live through the viewer's Zillow connector (claude.ai version only) | https://www.zillow.com/ |
+| S38 | Zillow — for-sale and for-rent counts by New Orleans ZIP code, Dec. 4, 2026 (`data/zillow_zip_counts_2026-12-04.csv`) | https://www.zillow.com/new-orleans-la/ |
 | S7 | Biz New Orleans — Assessor notice on Homestead Exemptions and Special Assessments (Nov. 2015) | https://bizneworleans.com/orleans-assessor-williams-reminds-property-owners-to-ensure-homestead-exemptions-special-assessments-are-up-to-date/ |
 | S8 | Orleans Parish Assessor's Office — Customer Service Appointment Scheduler | https://oncehub.com/OrleansParishCustomerService |
 | S9 | Biz New Orleans — "Assessment Rolls Open for Public Inspection July 17 to Aug. 15" (2023 quadrennial) | https://bizneworleans.com/assessment-rolls-open-for-public-inspection-july-17-to-aug-15/ |
@@ -431,3 +433,49 @@ Each line on the property card gets a colored dot and a one-line reason. **The c
 **Untested:** the link pattern wasn't opened from the workspace (no outside network). Check it in a browser.
 
 **Validation found along the way:** for 812 Olga St, the connector returned `parcelId` 207205923, which equals the roll's tax bill, and 2026 tax paid of $3,499.56. The card's citywide + levee estimate is $3,500.
+
+
+---
+
+## 12. Layer 3: market context (added Dec. 4, 2026)
+
+**What it shows:** a "Compare districts" table (nav link "Compare districts") and a short market note on every property card. It is static data embedded in the page, so it works on GitHub Pages without any connector.
+
+**Data:**
+- `DISTRICT_CTX` (from `data/district_ctx.json`): residential parcels only (Occupancy `RESIDENTIAL`, Building Use `R`) from the TY2026 roll [S36]. Per district: homes, median and middle-half Assessor value, homestead %, freeze %, absentee % (mailing ZIP ≠ property ZIP), median tax with and without homestead (formula in §7), and sales from the roll's last-sale fields for 2023–2025: count, median, median by year, and median Assessor value ÷ sale price.
+- `ZIP_COUNTS` (from `data/zillow_zip_counts_2026-12-04.csv`): Zillow for-sale and for-rent counts for the 17 New Orleans ZIPs, pulled Dec. 4, 2026 [S38]. A district's count is the sum over the ZIPs mapped to it in §8, so ZIPs shared by districts are counted in each. The table says so.
+
+| District | Homes | Median Assessor value | Median sale 2023–25 | Assessed ÷ sale | Homestead % | Median tax, homestead home |
+|---|---|---|---|---|---|---|
+| 1 | 6,807 | $320,100 | $385,000 | 0.93 | 33.5% | $3,243 |
+| 2 | 13,936 | $405,500 | $454,000 | 0.93 | 52.7% | $4,609 |
+| 3 | 52,949 | $162,200 | $225,000 | 0.93 | 55.4% | $1,122 |
+| 4 | 6,048 | $341,600 | $386,000 | 0.94 | 43.1% | $3,937 |
+| 5 | 14,731 | $160,500 | $233,850 | 0.93 | 61.0% | $1,257 |
+| 6 | 15,813 | $471,800 | $527,000 | 0.93 | 54.6% | $5,299 |
+| 7 | 10,347 | $324,000 | $387,000 | 0.93 | 52.2% | $3,444 |
+| All | 120,631 | $233,600 | $325,500 | 0.93 | 53.5% | $1,963 |
+
+**Chat facts:** `F36` (citywide and district sale medians) and `F37` (Zillow counts) are in the KB. When a property is looked up, the prompt adds `[M1]`, that property's district context. Prompt rule 2b: report M1, never predict a value or tax, never call a value too high or too low. Basic mode answers "my district / selling / market" questions from M1.
+
+**Limits to tell users:**
+- Sale prices are the roll's last recorded sale, not validated arm's-length sales (`Verified Sale Indicator` is N everywhere, §7). Medians, not appraisals.
+- Assessor values are as of Jan. 1, 2023; sale prices are 2023–2025, so the ratio partly reflects market change since the valuation date.
+- Zillow counts are one day's snapshot, rounded by Zillow, and ZIPs don't follow district lines.
+- The ratio is a district-level pattern. It never says one home is over- or under-assessed.
+
+---
+
+## 13. Final test set (Dec. 4, 2026)
+
+**Files:** `tests/questions.json` (25 owner questions, expected answer, expected fact), `tests/run.js` (runs the page's own retrieval, guards and property code in Node, with the property files mocked from `p/`), `tests/results_before.json`, `tests/results_after.json`.
+
+**Result (basic mode, the mode GitHub Pages runs):** 22/25 before fixes, **25/25 after**. The expected fact ranks first in 24 of 25; in the advice question the appeal steps rank third behind deadline facts, which is acceptable.
+
+**Fixes made from the test:**
+1. **Spanish question** showed unrelated English facts. Added a non-English guard: basic mode says it answers in English only and gives the Assessor's number in English and Spanish. AI mode now answers in the user's language (prompt rule 7).
+2. **"Value went down but my assessment is frozen"** ranked the generic valuation fact first. Added "frozen", "down", "dropped" to F29 (the waiver rule).
+3. **"How does the Assessor decide what my house is worth?"** ranked the market-sales fact first. Added "decide", "worth" to F2 (mass appraisal).
+4. **AI mode hardening:** the other-parish guard now runs before Claude is called; prompt rules 6 (Orleans only) and 8 (no predictions) added; the prompt date was updated to Dec. 4, 2026.
+
+**AI mode:** it can't be run from the workspace (it needs a claude.ai viewer). Run the 25 questions in the claude.ai version and record each answer against `expected` in `tests/questions.json`.
